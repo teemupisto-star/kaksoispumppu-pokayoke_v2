@@ -343,7 +343,7 @@
         <h2 data-i18n="t1_theory_h2">Taso 2: Mitä uutta vaativassa kenttävianhaussa opitaan?</h2>
         <p data-i18n="t1_theory_p">Pelkkä hidas liike ei aina johdu pumpun säätimestä. Taso 2 erottaa kolme kriittistä ilmiötä:</p>
         <ul>
-          <li data-i18n="t1_li1"><strong>Vika 5 — NFC-paineen vuoto tankkiin (Pi1 = 0 bar):</strong> Kun keskiasennon signaalipaine katoaa, pumppu pakottautuu täydelle tuotolle tyhjäkäynnilläkin, mikä kuormittaa järjestelmää ja kuumentaa öljyä ilman vivun liikettä.</li>
+          <li data-i18n="t1_li1"><strong>Vika 5 — NFC-paineen vuoto tankkiin (Pi1 = 0 bar):</strong> Kun keskiasennon signaalipaine katoaa, pumppu pakottautuu täydelle tuotolle (216 l/min) myös vivun ollessa 0 % asennossa, jolloin vapaakierron vastapaine nousee (15 → 38 bar) ja öljy kuumenee.</li>
           <li data-i18n="t1_li2"><strong>Vika 6 — Päävaroventtiilin paineleikkaus (240 bar):</strong> Kevyellä kuormalla (165 bar) sykliajat ovat täysin normaalit, mutta kuorman noustessa yli 240 barin öljy karkaa varoventtiilin kautta ja liike pysähtyy.</li>
           <li data-i18n="t1_li3"><strong>Vika 7 — EPPR-katkos (0 mA) &amp; moottorin kyykkääminen:</strong> Kun tehonrajoituspaine <code>a4</code> putoaa 0 bariin, pumput ottavat raskaan kuorman alla enemmän tehoa kuin dieselmoottori jaksaa tuottaa, jolloin moottorin kierrokset putoavat (1900 → ~1420 rpm).</li>
         </ul>
@@ -874,7 +874,7 @@
               </div>
             </div>
             <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;" data-i18n="sw_hint">
-              Taso 2 vinkki: Kokeile pudottaa ohjausvipu 0 %:iin (tyhjäkäynti) ja nostaa kuormitus 280 bariin, niin erotat NFC-vuodon ja varoventtiilivuodon heti!
+              Taso 2 vinkki: Kokeile pudottaa ohjausvipu 0 %:iin (vapaakierto) ja nostaa kuormitus 280 bariin, niin erotat NFC-vuodon (a1 = 38 bar, Q1 = 216 l/m) ja varoventtiilivuodon heti!
             </div>
           </div>
         </div>
@@ -1009,7 +1009,7 @@ const I18N = {
     pk_fb_ok: '<strong>POKAYOKE VALMIS (4/4):</strong> Käyttöolosuhteet ja mittalaitteet on varmistettu. Voit siirtyä välilehdille 2–5.',
     t1_theory_h2: 'Taso 2: Mitä uutta vaativassa kenttävianhaussa opitaan?',
     t1_theory_p: 'Pelkkä hidas liike ei aina johdu pumpun säätimestä. Taso 2 erottaa kolme kriittistä ilmiötä:',
-    t1_li1: '<strong>Vika 5 — NFC-paineen vuoto tankkiin (Pi1 = 0 bar):</strong> Kun keskiasennon signaalipaine katoaa, pumppu pakottautuu täydelle tuotolle tyhjäkäynnilläkin, mikä kuormittaa järjestelmää ja kuumentaa öljyä ilman vivun liikettä.',
+    t1_li1: '<strong>Vika 5 — NFC-paineen vuoto tankkiin (Pi1 = 0 bar):</strong> Kun keskiasennon signaalipaine katoaa, pumppu pakottautuu täydelle tuotolle (216 l/min) myös vivun ollessa 0 % asennossa, jolloin vapaakierron vastapaine nousee (15 → 38 bar) ja öljy kuumenee.',
     t1_li2: '<strong>Vika 6 — Päävaroventtiilin paineleikkaus (240 bar):</strong> Kevyellä kuormalla (165 bar) sykliajat ovat täysin normaalit, mutta kuorman noustessa yli 240 barin öljy karkaa varoventtiilin kautta ja liike pysähtyy.',
     t1_li3: '<strong>Vika 7 — EPPR-katkos (0 mA) &amp; moottorin kyykkääminen:</strong> Kun tehonrajoituspaine <code>a4</code> putoaa 0 bariin, pumput ottavat raskaan kuorman alla enemmän tehoa kuin dieselmoottori jaksaa tuottaa, jolloin moottorin kierrokset putoavat (1900 → ~1420 rpm).',
     t2_h2: 'Vaihe 2: Mittausnippojen tunnistus ja mittarin valinta (Pokayoke-harjoitus)',
@@ -1046,7 +1046,7 @@ const I18N = {
     sch_all: '<strong>Koko järjestelmä:</strong> Pääpumput P1 (FRONT) ja P2 (REAR) syöttävät nostopuomia ja kaivuuvartta linjoista <strong>A1</strong> ja <strong>A2</strong>. Esiohjauspumppu (<strong>40k</strong>) syöttää 40 bar paineen linjaan <strong>A3 / a3</strong> sekä EPPR-venttiilille (<strong>Psv / a4</strong>).',
     sch_pilot: '<strong>1. Esiohjauspiiri (Vihreä, 40k → A3 / a3):</strong> Hammaspyöräpumppu 40k tuottaa 40 bar esiohjauspaineen linjoihin A3 ja a3.',
     sch_eppr: '<strong>2. Sähköhydraulinen tehonrajoitus (Violetti, Psv → a4):</strong> ECU ohjaa kelaa Psv. Jos johto katkeaa (0 mA), a4 putoaa 0 bariin ja pumput ylikuormittavat dieselmoottorin.',
-    sch_nfc: '<strong>3. Negatiivinen virtausohjaus (Sininen, ps1/Pi1 &amp; ps2/Pi2):</strong> Jos NFC-linja vuotaa tankkiin (0 bar), pumppu pakottautuu maksimikulmalle myös vivun keskiasennossa.',
+    sch_nfc: '<strong>3. Negatiivinen virtausohjaus (Sininen, ps1/Pi1 &amp; ps2/Pi2):</strong> Jos NFC-linja vuotaa tankkiin (0 bar), pumppu pakottautuu maksimikulmalle ja vapaakierron vastapaine a1 nousee (~38 bar) myös vivun keskiasennossa.',
     sch_power: '<strong>4. Vakiotehosäätö &amp; Päävaroventtiilit (Punainen, A1+A2 / RV1, RV2):</strong> Jos päävaroventtiili RV1/RV2 aukeaa liian aikaisin (esim. 240 bar), paine leikkautuu eikä raskas kuorma liiku.',
     t4_h2: 'Vaihe 4: Taso 2 Vianhakupenkki &amp; Sokkotesti',
     btn_mystery: '🎲 Arvo sokkotestivika (???)',
@@ -1085,14 +1085,14 @@ const I18N = {
     btn_sw_stop: 'Pysäytä kello',
     btn_sw_reset: 'Nollaa kello',
     btn_auto_cycle: 'Automaattinen testiajo',
-    sw_hint: 'Taso 2 vinkki: Kokeile pudottaa ohjausvipu 0 %:iin (tyhjäkäynti) ja nostaa kuormitus 280 bariin, niin erotat NFC-vuodon ja varoventtiilivuodon heti!',
+    sw_hint: 'Taso 2 vinkki: Kokeile pudottaa ohjausvipu 0 %:iin (vapaakierto: a1 = 38 bar vs. a2 = 15 bar Viassa 5) ja nostaa kuormitus 280 bariin, niin erotat kaikki viat tarkasti!',
     kpi_rpm_lbl: 'Moottori (1900 rpm)',
     kpi_p12_lbl: 'Todellinen a1 / a2',
     kpi_q12_lbl: 'Tuotto Q1 / Q2',
     kpi_tb1_lbl: 'Nostopuomi P1',
     kpi_ts2_lbl: 'Kaivuuvarsi P2',
     kpi_ts_lbl: 'Kaivuuvarsi P1+P2',
-    cvs_pq_lbl: 'P1 (sininen): {q1} l/m | P2 (oranssi): {q2} l/m @ {p} bar',
+    cvs_pq_lbl: 'P1 (sininen): {q1} l/m @ {p1}b | P2 (oranssi): {q2} l/m @ {p2}b',
     cvs_mode_both: 'Testi 1: Kaivuuvarren sisäänveto (P1+P2): ',
     cvs_mode_boom1: 'Testi 2: Pelkkä nostopuomi ylös (P1): ',
     cvs_mode_stick2: 'Testi 3: Pelkkä kaivuuvarsi (P2 1-pumppu): ',
@@ -1148,7 +1148,7 @@ const I18N = {
     pk_fb_ok: '<strong>POKAYOKE COMPLETE (4/4):</strong> Operating conditions and instruments verified. Proceed to tabs 2–5.',
     t1_theory_h2: 'Level 2: Key Field Diagnostic Scenarios',
     t1_theory_p: 'Slow or stalled actuators are not always caused by the pump regulator. Level 2 isolates three critical field failures:',
-    t1_li1: '<strong>Fault 5 — NFC Signal Leak to Tank (Pi1 = 0 bar):</strong> Loss of neutral signal pressure forces P1 to maximum swashplate angle even at idle (0% lever), loading the system unnecessarily.',
+    t1_li1: '<strong>Fault 5 — NFC Signal Leak to Tank (Pi1 = 0 bar):</strong> Loss of neutral signal pressure forces P1 to max flow (216 l/min) even at 0% lever, raising center-bypass backpressure (15 → 38 bar) and overheating oil.',
     t1_li2: '<strong>Fault 6 — Main Relief Valve Premature Opening (240 bar):</strong> Cycle times look normal under light load (165 bar), but above 240 bar oil bypasses across the relief valve and heavy lifting stalls.',
     t1_li3: '<strong>Fault 7 — EPPR Open Circuit (0 mA) &amp; Engine Lug:</strong> When power-shift pressure <code>a4</code> drops to 0 bar, pumps over-torque the diesel engine under heavy load, dragging RPM down (1900 → ~1420 rpm).',
     t2_h2: 'Step 2: Test Port Identification &amp; Gauge Selection (Pokayoke Drill)',
@@ -1185,7 +1185,7 @@ const I18N = {
     sch_all: '<strong>Full System:</strong> Main pumps P1 (FRONT) and P2 (REAR) supply boom and stick from <strong>A1</strong> and <strong>A2</strong>. Pilot gear pump (<strong>40k</strong>) delivers 40 bar to <strong>A3 / a3</strong> and EPPR (<strong>Psv / a4</strong>).',
     sch_pilot: '<strong>1. Pilot Circuit (Green, 40k → A3 / a3):</strong> Gear pump 40k delivers 40 bar pilot pressure to lines A3 and a3.',
     sch_eppr: '<strong>2. Electro-Hydraulic Power Shift (Purple, Psv → a4):</strong> If coil Psv opens (0 mA), a4 drops to 0 bar and pumps overload the diesel engine.',
-    sch_nfc: '<strong>3. Negative Flow Control (Blue, ps1/Pi1 &amp; ps2/Pi2):</strong> If an NFC line leaks to tank (0 bar), the pump strokes to max angle even with joystick centered.',
+    sch_nfc: '<strong>3. Negative Flow Control (Blue, ps1/Pi1 &amp; ps2/Pi2):</strong> If an NFC line leaks to tank (0 bar), the pump strokes to max angle and center-bypass pressure a1 rises (~38 bar) even at neutral lever.',
     sch_power: '<strong>4. Constant Power &amp; Main Relief Valves (Red, A1+A2 / RV1, RV2):</strong> If RV1/RV2 opens early (e.g. 240 bar), system pressure caps out and heavy loads stall.',
     t4_h2: 'Step 4: Level 2 Fault Bench &amp; Blind Diagnostic Test',
     btn_mystery: '🎲 Random Blind Fault (???)',
@@ -1224,14 +1224,14 @@ const I18N = {
     btn_sw_stop: 'Stop Watch',
     btn_sw_reset: 'Reset Watch',
     btn_auto_cycle: 'Auto Cycle Run',
-    sw_hint: 'Level 2 Tip: Try setting Joystick to 0% (neutral) and Load Demand to 280 bar to immediately isolate NFC leaks vs. relief valve bypass!',
+    sw_hint: 'Level 2 Tip: Set Joystick to 0% (center-bypass: a1 = 38 bar vs. a2 = 15 bar in Fault 5) and Load Demand to 280 bar to cleanly isolate every fault!',
     kpi_rpm_lbl: 'Engine (1900 rpm)',
     kpi_p12_lbl: 'Actual a1 / a2',
     kpi_q12_lbl: 'Flow Q1 / Q2',
     kpi_tb1_lbl: 'Boom Up P1',
     kpi_ts2_lbl: 'Stick P2',
     kpi_ts_lbl: 'Stick P1+P2',
-    cvs_pq_lbl: 'P1 (blue): {q1} l/m | P2 (orange): {q2} l/m @ {p} bar',
+    cvs_pq_lbl: 'P1 (blue): {q1} l/m @ {p1}b | P2 (orange): {q2} l/m @ {p2}b',
     cvs_mode_both: 'Test 1: Stick-In Stroke (P1+P2): ',
     cvs_mode_boom1: 'Test 2: Boom Up Only (P1): ',
     cvs_mode_stick2: 'Test 3: Stick Only (P2 Single-Pump): ',
@@ -1408,7 +1408,7 @@ function updateBannerText() {
     fault_p1_power: 'Vika 1A: P1 vakioteho säädetty liian alas (72 %). Nostopuomi hidastuu.',
     fault_p2_nfc: 'Vika 2: P2 NFC-kara jumissa (Pi2 lukittunut 30,5 bar). Kaivuuvarsi P2 hidastuu.',
     fault_eppr: 'Vika 3: EPPR jumissa maksimivirralla (580 mA, a4 ≈ 30 bar). Molemmat pumput rajoittavat tehoa.',
-    fault_nfc_leak: 'Vika 5: P1 NFC-signaali vuotaa tankkiin (Pi1 = 0 bar). P1 pakottautuu maksimituotolle myös vivun ollessa 0 %!',
+    fault_nfc_leak: 'Vika 5: P1 NFC-signaali vuotaa tankkiin (Pi1 = 0 bar). Vapaakierrolla (vipu 0 %) P1 huutaa 216 l/min ja vapaakierron vastapaine a1 on 38 bar (normaali 15 bar)!',
     fault_relief: 'Vika 6: Päävaroventtiili (RV1/RV2) vuotaa 240 barissa! Kevyellä kuormalla (165 bar) normaali, raskaalla kuormalla (280 bar) paine leikkautuu ja liike pysähtyy.',
     fault_eppr_open: 'Vika 7: EPPR-kelan virtakatkos (0 mA, a4 = 0 bar)! Tehonrajoitus puuttuu — raskaalla kuormalla (280 bar) moottorin kierrokset kyykkäävät!'
   };
@@ -1417,7 +1417,7 @@ function updateBannerText() {
     fault_p1_power: 'Fault 1A: P1 constant power set too low (72%). Boom-up slows down.',
     fault_p2_nfc: 'Fault 2: P2 NFC spool stuck (Pi2 locked at 30.5 bar). Stick P2 slows down.',
     fault_eppr: 'Fault 3: EPPR stuck at max current (580 mA, a4 ≈ 30 bar). Both pumps de-rate early.',
-    fault_nfc_leak: 'Fault 5: P1 NFC signal leaking to tank (Pi1 = 0 bar). P1 stays at max stroke even at 0% joystick!',
+    fault_nfc_leak: 'Fault 5: P1 NFC signal leaking to tank (Pi1 = 0 bar). At neutral (0% lever), P1 delivers max 216 l/min with elevated center-bypass pressure a1 = 38 bar (normal 15 bar)!',
     fault_relief: 'Fault 6: Main relief valve (RV1/RV2) leaking at 240 bar! Normal at 165 bar, but stalls under heavy 280 bar load.',
     fault_eppr_open: 'Fault 7: EPPR coil open circuit (0 mA, a4 = 0 bar)! No power limit — diesel RPM drops sharply under heavy 280 bar load!'
   };
@@ -1533,7 +1533,7 @@ function computeSinglePump(pActualCross, demandP, reliefBar, lever, powerPct, ep
     a4 = Math.max(0.8, Math.min(32.0, a4));
   }
 
-  // Kun a4 = 0 bar (EPPR-katkos), tehonrajoitus karkaa 135 %:iin ja ylikuormittaa dieselin
+  // Kun a4 = 0 bar (EPPR-katkos), tehonrajoitus karkaa ja ylikuormittaa dieselin
   const epprFactor = (a4 === 0) ? 1.38 : (1.0 - ((a4 - 4.8) / 35.0) * 0.35);
   const kneeP = 121.0 * (powerPct / 100.0) * Math.max(0.55, epprFactor);
 
@@ -1544,14 +1544,20 @@ function computeSinglePump(pActualCross, demandP, reliefBar, lever, powerPct, ep
   const leakage = (pActualCross / 350) * 8.0;
   let qPump = Math.max(qMin, Math.min(qNfc, qPower) - leakage);
 
+  // Vapaakierron vastapaine (kun vipu 0 %): 15 bar minimivirtauksella, 38 bar täydellä 216 l/min vapaakierrolla
+  const neutralBackP = 15.0 + ((qPump - qMin) / (qMax - qMin)) * 23.0;
+  const leverFrac = lever / 100.0;
+  const effectiveDemandP = neutralBackP + leverFrac * Math.max(0, demandP - neutralBackP);
+  const actP = Math.min(effectiveDemandP, reliefBar);
+
   // Varoventtiilivuoto: jos kuormituspyyntö ylittää varoventtiilin rajan, virtaus karkaa tankkiin
   let qActuator = qPump;
-  if (demandP > reliefBar) {
-    const overRatio = Math.min(0.92, (demandP - reliefBar) / 50.0);
+  if (effectiveDemandP > reliefBar) {
+    const overRatio = Math.min(0.92, (effectiveDemandP - reliefBar) / 50.0);
     qActuator = qPump * (1.0 - overRatio);
   }
 
-  return { qPump: qPump, qActuator: qActuator, pi: pi, a4: a4, kneeP: kneeP };
+  return { qPump: qPump, qActuator: qActuator, pi: pi, a4: a4, kneeP: kneeP, actP: actP };
 }
 
 function fmtNum(val, dec) {
@@ -1691,14 +1697,19 @@ function updateSim() {
   document.getElementById('lbl_pow2').textContent = `${pow2.toFixed(0)} %`;
   document.getElementById('lbl_nfc2').textContent = fmtNum(nfc2, 1) + ' bar';
 
-  const actP1 = Math.min(demand1, reliefBar);
-  const actP2 = Math.min(demand2, reliefBar);
-  const pCrossAvg = (actP1 + actP2) / 2.0;
+  // Kaksi kierrosta cross-sensing-paineen vakauttamiseksi (sis. vapaakierron vastapaineen)
+  const pInit = Math.min((demand1 + demand2) / 2.0, reliefBar);
+  const pre1 = computeSinglePump(pInit, demand1, reliefBar, lever, pow1, epprMa, pilotBar, nfc1, false, forceP1NfcLeak);
+  const pre2 = computeSinglePump(pInit, demand2, reliefBar, lever, pow2, epprMa, pilotBar, nfc2, forceP2NfcStuck, false);
+  const pCrossAvg = (pre1.actP + pre2.actP) / 2.0;
 
   const r1 = computeSinglePump(pCrossAvg, demand1, reliefBar, lever, pow1, epprMa, pilotBar, nfc1, false, forceP1NfcLeak);
   const r2 = computeSinglePump(pCrossAvg, demand2, reliefBar, lever, pow2, epprMa, pilotBar, nfc2, forceP2NfcStuck, false);
 
-  // Hydrauliteho (kW) ja dieselmoottorin kierrosluvun kyykkääminen (max moottoriteho ~95 kW)
+  const actP1 = r1.actP;
+  const actP2 = r2.actP;
+
+  // Hydrauliteho (kW) ja dieselmoottorin kierrosluvun kyykkääminen (max moottoriteho ~96 kW)
   const hydKw = ((actP1 * r1.qPump) + (actP2 * r2.qPump)) / 600.0;
   let engineRpm = 1900;
   if (hydKw > 96) {
@@ -1726,12 +1737,12 @@ function updateSim() {
   document.getElementById('kpi_t_stick2').textContent = timeStickP2 > 30 ? 'STALL (>30s)' : fmtNum(timeStickP2, 2) + ' s';
   document.getElementById('kpi_t_stick').textContent = timeStickBoth > 30 ? 'STALL (>30s)' : fmtNum(timeStickBoth, 2) + ' s';
 
-  drawPQCurve(pCrossAvg, r1, r2, demand1, demand2, reliefBar, lever, pow1, pow2, epprMa, pilotBar, nfc1, nfc2);
+  drawPQCurve(actP1, actP2, r1, r2, reliefBar, lever, pow1, pow2, epprMa, pilotBar, nfc1, nfc2);
   drawRealisticExcavator(strokeProgress);
   updateSchematicLive(actP1, actP2, reliefBar, epprMa, r1, r2, pilotBar, engineRpm);
 }
 
-function drawPQCurve(opP, r1, r2, demand1, demand2, reliefBar, lever, pow1, pow2, epprMa, pilotBar, nfc1, nfc2) {
+function drawPQCurve(actP1, actP2, r1, r2, reliefBar, lever, pow1, pow2, epprMa, pilotBar, nfc1, nfc2) {
   const cvs = document.getElementById('pqCanvas');
   const ctx = cvs.getContext('2d');
   const w = cvs.width, h = cvs.height;
@@ -1772,11 +1783,11 @@ function drawPQCurve(opP, r1, r2, demand1, demand2, reliefBar, lever, pow1, pow2
   ctx.strokeStyle = '#475569';
   ctx.lineWidth = 1.8;
   ctx.beginPath();
-  for (let p = 20; p <= 350; p += 5) {
+  for (let p = 15; p <= 350; p += 5) {
     const ref = computeSinglePump(p, p, 350, 100, 100, 220, 40, 10.0, false, false);
     const x = padL + (p / 350) * plotW;
     const y = padT + plotH - (ref.qActuator / maxQScale) * plotH;
-    if (p === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    if (p === 15) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   }
   ctx.stroke();
   ctx.restore();
@@ -1785,11 +1796,11 @@ function drawPQCurve(opP, r1, r2, demand1, demand2, reliefBar, lever, pow1, pow2
   ctx.strokeStyle = '#38bdf8';
   ctx.lineWidth = 2.8;
   ctx.beginPath();
-  for (let p = 20; p <= 350; p += 5) {
+  for (let p = 15; p <= 350; p += 5) {
     const c1 = computeSinglePump(p, p, reliefBar, lever, pow1, epprMa, pilotBar, nfc1, false, forceP1NfcLeak);
     const x = padL + (p / 350) * plotW;
     const y = padT + plotH - (c1.qActuator / maxQScale) * plotH;
-    if (p === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    if (p === 15) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   }
   ctx.stroke();
 
@@ -1797,28 +1808,33 @@ function drawPQCurve(opP, r1, r2, demand1, demand2, reliefBar, lever, pow1, pow2
   ctx.strokeStyle = '#fb923c';
   ctx.lineWidth = 2.4;
   ctx.beginPath();
-  for (let p = 20; p <= 350; p += 5) {
+  for (let p = 15; p <= 350; p += 5) {
     const c2 = computeSinglePump(p, p, reliefBar, lever, pow2, epprMa, pilotBar, nfc2, forceP2NfcStuck, false);
     const x = padL + (p / 350) * plotW;
     const y = padT + plotH - (c2.qActuator / maxQScale) * plotH;
-    if (p === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    if (p === 15) ctx.moveTo(x, y); else ctx.lineTo(x, y);
   }
   ctx.stroke();
 
-  const dotX = padL + (opP / 350) * plotW;
+  const dotX1 = padL + (actP1 / 350) * plotW;
   const dotY1 = padT + plotH - (r1.qActuator / maxQScale) * plotH;
+  const dotX2 = padL + (actP2 / 350) * plotW;
   const dotY2 = padT + plotH - (r2.qActuator / maxQScale) * plotH;
 
   ctx.fillStyle = '#38bdf8';
-  ctx.beginPath(); ctx.arc(dotX, dotY1, 5.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(dotX1, dotY1, 5.5, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
 
   ctx.fillStyle = '#fb923c';
-  ctx.beginPath(); ctx.arc(dotX, dotY2, 5.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(dotX2, dotY2, 5.5, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.2; ctx.stroke();
 
   ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 11px sans-serif'; ctx.textAlign = 'left';
-  const lbl = t('cvs_pq_lbl').replace('{q1}', Math.round(r1.qActuator)).replace('{q2}', Math.round(r2.qActuator)).replace('{p}', Math.round(opP));
+  const lbl = t('cvs_pq_lbl')
+    .replace('{q1}', Math.round(r1.qActuator))
+    .replace('{p1}', Math.round(actP1))
+    .replace('{q2}', Math.round(r2.qActuator))
+    .replace('{p2}', Math.round(actP2));
   ctx.fillText(lbl, padL + 8, padT + 14);
 }
 
