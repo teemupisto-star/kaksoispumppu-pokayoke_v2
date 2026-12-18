@@ -248,6 +248,14 @@
     border: 1px solid #475569;
     border-radius: 8px;
   }
+  .svg-hotspot {
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  .svg-hotspot:hover {
+    opacity: 0.8;
+    filter: drop-shadow(0 0 6px #fbbf24);
+  }
 
   table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
   th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
@@ -271,6 +279,28 @@
   .pill-err { background: rgba(239,68,68,0.2); color: #f87171; }
   .pill-wait { background: rgba(148,163,184,0.2); color: #cbd5e1; }
 
+  .diploma-box {
+    display: none;
+    margin-top: 18px;
+    padding: 22px;
+    background: linear-gradient(135deg, rgba(34,197,94,0.12) 0%, rgba(15,23,42,0.95) 100%);
+    border: 2px solid #22c55e;
+    border-radius: 10px;
+    text-align: center;
+  }
+  .diploma-box.visible { display: block; animation: fadeIn 0.35s ease; }
+  .diploma-box h3 {
+    margin: 0 0 8px;
+    color: #4ade80;
+    font-size: 1.25rem;
+    letter-spacing: 0.5px;
+  }
+  .diploma-meta {
+    margin: 10px 0 0;
+    font-size: 0.92rem;
+    color: #e2e8f0;
+  }
+
   .site-footer {
     text-align: center;
     padding: 16px 20px 24px;
@@ -292,6 +322,8 @@
     th, td { border: 1px solid #000 !important; color: #000 !important; }
     input.tbl-in, select.tbl-in { background: #fff !important; color: #000 !important; border: 1px solid #666 !important; }
     .pokayoke-box { background: #f8fafc !important; border: 1px solid #000 !important; color: #000 !important; }
+    .diploma-box.visible { background: #f0fdf4 !important; border: 2px solid #000 !important; color: #000 !important; }
+    .diploma-box h3, .diploma-meta { color: #000 !important; }
     .site-footer { display: block !important; color: #000000 !important; border-top: 1px solid #000000 !important; font-size: 0.75rem !important; }
     .site-footer a { color: #000000 !important; }
   }
@@ -471,7 +503,7 @@
           <button class="btn btn-secondary" style="padding:5px 10px; font-size:0.8rem; border-color:#ef4444; color:#f87171;" data-i18n="sch_btn_power" onclick="highlightSchematic('power')">4. Vakioteho &amp; RV1/RV2</button>
         </div>
       </div>
-      <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;" data-i18n="t3_intro">Taso 2:n täydennetty ISO 1219-1 -kaavio sisältää päävaroventtiilit <strong>RV1 / RV2</strong>, säätöruuvit <strong>Ruuvi 1, 3 ja 4a/4b</strong>, käyttömoottorin (<strong>DIESEL rpm</strong>) sekä <strong>P1 NFC-vuotolinjan</strong> punaisen vikakorostuksen.</p>
+      <p style="font-size:0.88rem; color:var(--muted); margin-top:6px;" data-i18n="t3_intro">Klikkaa kaaviossa <strong>RV1</strong>, <strong>RV2</strong>, <strong>Ruuvi 1</strong>, <strong>Ruuvi 3</strong> tai <strong>Ruuvi 4a/4b</strong> lukeaksesi komponentin säätö- ja vianhakuohjeen.</p>
 
       <div id="schemInfoBox" class="pokayoke-box" style="margin-bottom:10px;">
         <strong>Koko järjestelmä:</strong> Pääpumput P1 (FRONT) ja P2 (REAR) syöttävät linjoja <strong>A1</strong> ja <strong>A2</strong>, joita suojaavat varoventtiilit <strong>RV1 / RV2</strong>.
@@ -529,17 +561,19 @@
           <text x="386" y="73" fill="#f8fafc" font-size="15" text-anchor="middle">X</text>
           <circle cx="468" cy="68" r="2.5" fill="#ef4444"/>
 
-          <!-- RV1 (A1 päävaroventtiili) -->
-          <line x1="468" y1="108" x2="345" y2="108" stroke="#ef4444" stroke-width="1.8"/>
-          <circle cx="468" cy="108" r="2.5" fill="#ef4444"/>
-          <rect x="315" y="94" width="30" height="28" fill="#0f172a" stroke="#ef4444" stroke-width="1.6"/>
-          <line x1="330" y1="98" x2="330" y2="118" stroke="#ef4444" stroke-width="1.5"/>
-          <polygon points="326,114 334,114 330,121" fill="#ef4444"/>
-          <polyline points="300,108 303,102 306,114 309,102 312,114 315,108" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
-          <line x1="300" y1="118" x2="316" y2="96" stroke="#f59e0b" stroke-width="1.4"/>
-          <line x1="330" y1="122" x2="330" y2="144" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-          <use href="#tank-sym" x="330" y="146"/>
-          <text id="svg_txt_rv1" x="288" y="102" fill="#f87171" font-size="11" font-weight="bold" text-anchor="end">RV1: 350 bar</text>
+          <!-- RV1 (klikattava) -->
+          <g class="svg-hotspot" onclick="showPartInfo('rv')">
+            <line x1="468" y1="108" x2="345" y2="108" stroke="#ef4444" stroke-width="1.8"/>
+            <circle cx="468" cy="108" r="2.5" fill="#ef4444"/>
+            <rect x="315" y="94" width="30" height="28" fill="#0f172a" stroke="#ef4444" stroke-width="1.6"/>
+            <line x1="330" y1="98" x2="330" y2="118" stroke="#ef4444" stroke-width="1.5"/>
+            <polygon points="326,114 334,114 330,121" fill="#ef4444"/>
+            <polyline points="300,108 303,102 306,114 309,102 312,114 315,108" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+            <line x1="300" y1="118" x2="316" y2="96" stroke="#f59e0b" stroke-width="1.4"/>
+            <line x1="330" y1="122" x2="330" y2="144" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <use href="#tank-sym" x="330" y="146"/>
+            <text id="svg_txt_rv1" x="288" y="102" fill="#f87171" font-size="11" font-weight="bold" text-anchor="end">RV1: 350 bar</text>
+          </g>
 
           <line id="schem_a2_line" x1="592" y1="455" x2="592" y2="55" stroke="#ef4444" stroke-width="2.4"/>
           <text x="608" y="122" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="start">A2</text>
@@ -547,17 +581,19 @@
           <text x="674" y="73" fill="#f8fafc" font-size="15" text-anchor="middle">X</text>
           <circle cx="592" cy="68" r="2.5" fill="#ef4444"/>
 
-          <!-- RV2 (A2 päävaroventtiili) -->
-          <line x1="592" y1="108" x2="715" y2="108" stroke="#ef4444" stroke-width="1.8"/>
-          <circle cx="592" cy="108" r="2.5" fill="#ef4444"/>
-          <rect x="715" y="94" width="30" height="28" fill="#0f172a" stroke="#ef4444" stroke-width="1.6"/>
-          <line x1="730" y1="98" x2="730" y2="118" stroke="#ef4444" stroke-width="1.5"/>
-          <polygon points="726,114 734,114 730,121" fill="#ef4444"/>
-          <polyline points="745,108 748,102 751,114 754,102 757,114 760,108" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
-          <line x1="744" y1="96" x2="760" y2="118" stroke="#f59e0b" stroke-width="1.4"/>
-          <line x1="730" y1="122" x2="730" y2="144" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
-          <use href="#tank-sym" x="730" y="146"/>
-          <text id="svg_txt_rv2" x="772" y="102" fill="#f87171" font-size="11" font-weight="bold" text-anchor="start">RV2: 350 bar</text>
+          <!-- RV2 (klikattava) -->
+          <g class="svg-hotspot" onclick="showPartInfo('rv')">
+            <line x1="592" y1="108" x2="715" y2="108" stroke="#ef4444" stroke-width="1.8"/>
+            <circle cx="592" cy="108" r="2.5" fill="#ef4444"/>
+            <rect x="715" y="94" width="30" height="28" fill="#0f172a" stroke="#ef4444" stroke-width="1.6"/>
+            <line x1="730" y1="98" x2="730" y2="118" stroke="#ef4444" stroke-width="1.5"/>
+            <polygon points="726,114 734,114 730,121" fill="#ef4444"/>
+            <polyline points="745,108 748,102 751,114 754,102 757,114 760,108" fill="none" stroke="#cbd5e1" stroke-width="1.3"/>
+            <line x1="744" y1="96" x2="760" y2="118" stroke="#f59e0b" stroke-width="1.4"/>
+            <line x1="730" y1="122" x2="730" y2="144" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+            <use href="#tank-sym" x="730" y="146"/>
+            <text id="svg_txt_rv2" x="772" y="102" fill="#f87171" font-size="11" font-weight="bold" text-anchor="start">RV2: 350 bar</text>
+          </g>
 
           <line x1="468" y1="185" x2="365" y2="185" stroke="#ef4444" stroke-width="1.8"/>
           <circle cx="468" cy="185" r="2.5" fill="#ef4444"/>
@@ -610,12 +646,14 @@
           <polygon points="810,520 828,535 810,550 792,535" fill="#0f172a" stroke="#22c55e" stroke-width="1.6"/>
           <line x1="810" y1="520" x2="810" y2="550" stroke="#22c55e" stroke-width="1" stroke-dasharray="3,2"/>
           <line x1="792" y1="535" x2="768" y2="535" stroke="#22c55e" stroke-width="1.6"/>
-          <rect x="738" y="522" width="26" height="26" fill="#1e293b" stroke="#22c55e" stroke-width="1.6"/>
-          <line x1="751" y1="548" x2="751" y2="525" stroke="#4ade80" stroke-width="1.5"/>
-          <polygon points="748,528 754,528 751,522" fill="#4ade80"/>
-          <polyline points="768,535 768,512 751,512 751,522" fill="none" stroke="#22c55e" stroke-width="1.2"/>
-          <use href="#spring-v" x="751" y="549"/>
-          <text x="772" y="572" fill="#f59e0b" font-size="10.5" font-weight="bold">Ruuvi 1</text>
+          <g class="svg-hotspot" onclick="showPartInfo('screw1')">
+            <rect x="738" y="522" width="26" height="26" fill="#1e293b" stroke="#22c55e" stroke-width="1.6"/>
+            <line x1="751" y1="548" x2="751" y2="525" stroke="#4ade80" stroke-width="1.5"/>
+            <polygon points="748,528 754,528 751,522" fill="#4ade80"/>
+            <polyline points="768,535 768,512 751,512 751,522" fill="none" stroke="#22c55e" stroke-width="1.2"/>
+            <use href="#spring-v" x="751" y="549"/>
+            <text x="772" y="572" fill="#f59e0b" font-size="11" font-weight="bold">Ruuvi 1 ⓘ</text>
+          </g>
           <line x1="738" y1="535" x2="725" y2="535" stroke="#94a3b8" stroke-width="1.5"/>
           <use href="#tank-sym" x="751" y="624"/>
           <text x="742" y="602" fill="#f8fafc" font-size="13" font-weight="bold">Dr3</text>
@@ -663,18 +701,22 @@
           <use href="#tank-sym" x="82" y="448"/>
           <text x="82" y="466" fill="#94a3b8" font-size="9.5" text-anchor="middle">NFC-vuoto</text>
 
-          <rect x="162" y="368" width="24" height="28" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
-          <rect x="186" y="374" width="24" height="16" fill="#334155" stroke="#38bdf8" stroke-width="1.6"/>
-          <use href="#spring-v" x="216" y="374"/>
-          <text x="195" y="410" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">Ruuvi 3</text>
+          <g class="svg-hotspot" onclick="showPartInfo('screw3')">
+            <rect x="162" y="368" width="24" height="28" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+            <rect x="186" y="374" width="24" height="16" fill="#334155" stroke="#38bdf8" stroke-width="1.6"/>
+            <use href="#spring-v" x="216" y="374"/>
+            <text x="195" y="410" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">Ruuvi 3 ⓘ</text>
+          </g>
         </g>
 
         <g class="schem-group" data-circuit="power">
-          <rect x="136" y="295" width="18" height="28" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
-          <rect x="154" y="299" width="26" height="20" fill="#334155" stroke="#ef4444" stroke-width="1.5"/>
-          <rect x="180" y="295" width="30" height="28" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
-          <use href="#spring-v" x="216" y="300"/>
-          <text x="175" y="242" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">Ruuvi 4a/4b</text>
+          <g class="svg-hotspot" onclick="showPartInfo('screw4')">
+            <rect x="136" y="295" width="18" height="28" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+            <rect x="154" y="299" width="26" height="20" fill="#334155" stroke="#ef4444" stroke-width="1.5"/>
+            <rect x="180" y="295" width="30" height="28" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
+            <use href="#spring-v" x="216" y="300"/>
+            <text x="175" y="242" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">Ruuvi 4a/4b ⓘ</text>
+          </g>
         </g>
 
         <rect x="223" y="300" width="6" height="92" fill="#94a3b8" stroke="#020617" stroke-width="1"/>
@@ -716,18 +758,22 @@
           <text x="1014" y="387" fill="#f8fafc" font-size="14" font-weight="bold" text-anchor="start">ps2</text>
           <text id="svg_txt_pi2" x="932" y="373" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Pi2: 5.2b</text>
 
-          <rect x="874" y="368" width="24" height="28" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
-          <rect x="850" y="374" width="24" height="16" fill="#334155" stroke="#38bdf8" stroke-width="1.6"/>
-          <use href="#spring-v" x="844" y="374"/>
-          <text x="865" y="410" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">Ruuvi 3</text>
+          <g class="svg-hotspot" onclick="showPartInfo('screw3')">
+            <rect x="874" y="368" width="24" height="28" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+            <rect x="850" y="374" width="24" height="16" fill="#334155" stroke="#38bdf8" stroke-width="1.6"/>
+            <use href="#spring-v" x="844" y="374"/>
+            <text x="865" y="410" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">Ruuvi 3 ⓘ</text>
+          </g>
         </g>
 
         <g class="schem-group" data-circuit="power">
-          <rect x="906" y="295" width="18" height="28" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
-          <rect x="880" y="299" width="26" height="20" fill="#334155" stroke="#ef4444" stroke-width="1.5"/>
-          <rect x="850" y="295" width="30" height="28" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
-          <use href="#spring-v" x="844" y="300"/>
-          <text x="885" y="242" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">Ruuvi 4a/4b</text>
+          <g class="svg-hotspot" onclick="showPartInfo('screw4')">
+            <rect x="906" y="295" width="18" height="28" fill="#1e293b" stroke="#ef4444" stroke-width="1.5"/>
+            <rect x="880" y="299" width="26" height="20" fill="#334155" stroke="#ef4444" stroke-width="1.5"/>
+            <rect x="850" y="295" width="30" height="28" fill="#1e293b" stroke="#c084fc" stroke-width="1.5"/>
+            <use href="#spring-v" x="844" y="300"/>
+            <text x="885" y="242" fill="#f59e0b" font-size="10.5" font-weight="bold" text-anchor="middle">Ruuvi 4a/4b ⓘ</text>
+          </g>
         </g>
 
         <rect x="831" y="300" width="6" height="92" fill="#94a3b8" stroke="#020617" stroke-width="1"/>
@@ -909,6 +955,9 @@
                 <button class="btn" data-i18n="btn_auto_cycle" onclick="triggerAutoCycle()">Automaattinen testiajo</button>
               </div>
             </div>
+            <div style="font-size:0.78rem; color:var(--muted); margin-top:6px;" data-i18n="sw_hint">
+              Pikanäppäin: <strong>Välilyönti (Space)</strong> käynnistää ja pysäyttää kellon (sekä kaivinkoneen liikkeen).
+            </div>
           </div>
         </div>
 
@@ -929,19 +978,19 @@
     </div>
   </section>
 
-  <!-- VÄLILEHTI 5: DIGITAALINEN 0-VIRHEPÖYTÄKIRJA -->
+  <!-- VÄLILEHTI 5: DIGITAALINEN 0-VIRHEPÖYTÄKIRJA & DIPLOMI -->
   <section id="tab5" class="tab-content">
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <h2 style="border:none; margin:0;" data-i18n="t5_h2">Vaihe 5: Digitaalinen 0-virhepöytäkirja — Taso 2</h2>
         <button class="btn no-print" data-i18n="btn_print" onclick="window.print()">Tulosta / Tallenna PDF</button>
       </div>
-      <p style="font-size:0.88rem; color:var(--muted);" data-i18n="t5_intro">Syötä korjauksen jälkeiset lopputarkastusarvot. Järjestelmä tarkistaa toleranssit automaattisesti 0-virheperiaatteella.</p>
+      <p style="font-size:0.88rem; color:var(--muted);" data-i18n="t5_intro">Syötä korjauksen jälkeiset lopputarkastusarvot. Kun kaikki 6 kohtaa ovat vihreällä, hyväksyntädiplomi aukeaa automaattisesti alle.</p>
 
       <div class="grid-3" style="margin-bottom:12px;">
-        <div><label data-i18n="f_student">Opiskelija / Asentaja:</label><input class="tbl-in" id="inp_student" type="text" placeholder="Etunimi Sukunimi"></div>
-        <div><label data-i18n="f_machine">Kone / Pumppuyksikkö:</label><input class="tbl-in" id="inp_machine" type="text" value="K3V112DT (Taso 2 jatkoviat)"></div>
-        <div><label data-i18n="f_temp">Hydrauliöljyn lämpötila (°C):</label><input class="tbl-in" id="inp_temp" type="text" placeholder="esim. 51 °C"></div>
+        <div><label data-i18n="f_student">Opiskelija / Asentaja:</label><input class="tbl-in" id="inp_student" type="text" placeholder="Etunimi Sukunimi" oninput="updateDiploma()"></div>
+        <div><label data-i18n="f_machine">Kone / Pumppuyksikkö:</label><input class="tbl-in" id="inp_machine" type="text" value="K3V112DT (Taso 2 jatkoviat)" oninput="updateDiploma()"></div>
+        <div><label data-i18n="f_temp">Hydrauliöljyn lämpötila (°C):</label><input class="tbl-in" id="inp_temp" type="text" placeholder="esim. 51 °C" oninput="updateDiploma()"></div>
       </div>
 
       <table>
@@ -1003,6 +1052,12 @@
       <div class="pokayoke-box" style="margin-top:14px;" data-i18n="t5_signoff">
         <strong>0-virhekuittaus:</strong> Kaikkien 6 mittauskohdan on oltava vihreällä (HYVÄKSYTTY) ja lukitusmutterien kiristetty ennen koneen luovutusta.
       </div>
+
+      <div id="diplomaBox" class="diploma-box">
+        <h3 data-i18n="dip_title">0-VIRHEHYVÄKSYNTÄDIPLOMI — TASO 2</h3>
+        <p id="dipBody" class="diploma-meta"></p>
+        <p id="dipDate" style="margin:10px 0 0; font-size:0.82rem; color:var(--muted);"></p>
+      </div>
     </div>
   </section>
 </main>
@@ -1045,6 +1100,11 @@ const I18N = {
     sch_eppr: '<strong>2. EPPR-säätö (Violetti, Psv → a4):</strong> ECU ohjaa kelaa Psv. Ohjauspaine a4 vaikuttaa molempiin pumppuihin.',
     sch_nfc: '<strong>3. NFC-ohjaus (Sininen, ps1/Pi1 &amp; ps2/Pi2):</strong> Vika 5 korostaa punaisen <strong>NFC-vuoto</strong> -linjan tankkiin.',
     sch_power: '<strong>4. Vakioteho &amp; Päävaroventtiilit (Punainen):</strong> RV1 ja RV2 rajoittavat maksimipaineen (norm. 350 bar). Ruuvit 4a/4b säätävät vakiotehon.',
+    info_rv: '<strong>Päävaroventtiilit RV1 / RV2:</strong> Suojaavat päälinjoja A1 ja A2 ylipaineelta. Ohjearvo <strong>350 bar</strong>. Jos arvo putoaa esim. 240 bariin (Vika 6), nosto- ja kaivuvoima heikkenevät ja öljy kuumenee.',
+    info_screw1: '<strong>Ruuvi 1 (Esiohjauspaine a3):</strong> Säädetään ensimmäisenä arvoon <strong>40,0 ± 1,0 bar</strong>. Liian matala esiohjauspaine häiritsee koko kaksoispumpun säätökäytöstä.',
+    info_screw3: '<strong>Ruuvi 3 (NFC-säätö, Pi1 / Pi2):</strong> Asettaa kynnyspaineen, jossa pumppu lähtee nousemaan minimituotolta (40 l/min). Jos Pi1 vuotaa tankkiin (0 bar, Vika 5), P1 jää maksimituotolle.',
+    info_screw4: '<strong>Ruuvi 4a / 4b (Vakioteho, Cross-sensing):</strong> Säätää jousien esijännitystä (ulko-/sisäruuvi). Liian korkea tehoasetus tukehduttaa dieselmoottorin (Vika 7, kierrokset alle 1600 rpm).',
+    sw_hint: 'Pikanäppäin: <strong>Välilyönti (Space)</strong> käynnistää ja pysäyttää kellon (sekä kaivinkoneen liikkeen).',
     btn_sw_start: 'Käynnistä kello',
     btn_sw_stop: 'Pysäytä kello',
     ev_open: 'Avoin',
@@ -1052,7 +1112,9 @@ const I18N = {
     ev_fail: 'HYLÄTTY (Säädä)',
     ph_student: 'Etunimi Sukunimi',
     ph_temp: 'esim. 51 °C',
-    cvs_pq_lbl: 'P1 (sininen): {q1} l/m @ {p1}b | P2 (oranssi): {q2} l/m @ {p2}b'
+    cvs_pq_lbl: 'P1 (sininen): {q1} l/m @ {p1}b | P2 (oranssi): {q2} l/m @ {p2}b',
+    dip_title: '0-VIRHEHYVÄKSYNTÄDIPLOMI — TASO 2',
+    dip_body: 'Asentaja <strong>{name}</strong> on suorittanut koneen <strong>{machine}</strong> kaksoispumpun jatkovianhaun ja kaikki 6 mittausta hyväksytysti (0 virhettä).'
   },
   en: {
     page_title: 'Dual-Pump P1 & P2 Tuning & Troubleshooting — Level 2',
@@ -1079,6 +1141,11 @@ const I18N = {
     sch_eppr: '<strong>2. EPPR Control (Purple, Psv → a4):</strong> ECU drives solenoid Psv; a4 shifts both regulators.',
     sch_nfc: '<strong>3. NFC Signal (Blue, ps1/Pi1 &amp; ps2/Pi2):</strong> Fault 5 highlights the red <strong>NFC leak</strong> line to tank.',
     sch_power: '<strong>4. Constant Power &amp; Main Relief (Red):</strong> RV1/RV2 limit peak pressure (spec 350 bar). Screws 4a/4b tune power.',
+    info_rv: '<strong>Main Relief Valves RV1 / RV2:</strong> Protect A1 and A2 lines from overpressure. Spec is <strong>350 bar</strong>. A leak at 240 bar (Fault 6) cuts digging force and overheats oil.',
+    info_screw1: '<strong>Screw 1 (Pilot Pressure a3):</strong> Adjust first to <strong>40.0 ± 1.0 bar</strong>. Low pilot pressure disrupts all downstream regulator signals.',
+    info_screw3: '<strong>Screw 3 (NFC Control, Pi1 / Pi2):</strong> Sets the threshold where pump strokes up from minimum flow (40 l/min). A tank leak (0 bar, Fault 5) locks P1 at max flow.',
+    info_screw4: '<strong>Screw 4a / 4b (Constant Power):</strong> Adjusts outer/inner spring preload. Excessive power demand bogs down the diesel engine (Fault 7, below 1600 rpm).',
+    sw_hint: 'Shortcut: <strong>Spacebar</strong> starts and stops the stopwatch (and excavator motion).',
     btn_sw_start: 'Start Watch',
     btn_sw_stop: 'Stop Watch',
     ev_open: 'Open',
@@ -1086,12 +1153,21 @@ const I18N = {
     ev_fail: 'REJECTED (Adjust)',
     ph_student: 'First & Last Name',
     ph_temp: 'e.g. 51 °C',
-    cvs_pq_lbl: 'P1 (blue): {q1} l/m @ {p1}b | P2 (orange): {q2} l/m @ {p2}b'
+    cvs_pq_lbl: 'P1 (blue): {q1} l/m @ {p1}b | P2 (orange): {q2} l/m @ {p2}b',
+    dip_title: 'ZERO-DEFECT APPROVAL DIPLOMA — LEVEL 2',
+    dip_body: 'Technician <strong>{name}</strong> has completed advanced dual-pump diagnostics on <strong>{machine}</strong> with all 6 measurements APPROVED (zero defects).'
   }
 };
 
 function t(key) {
   return (I18N[currentLang] && I18N[currentLang][key]) || I18N.fi[key] || key;
+}
+
+function showPartInfo(part) {
+  const map = { rv: 'info_rv', screw1: 'info_screw1', screw3: 'info_screw3', screw4: 'info_screw4' };
+  const box = document.getElementById('schemInfoBox');
+  box.className = 'ok-box';
+  box.innerHTML = t(map[part] || 'sch_all');
 }
 
 function setLang(lang) {
@@ -1166,22 +1242,50 @@ function verifyGauge(id, expected) {
   sum.innerHTML = okCount === 5 ? t('g_sum_ok') : t('g_sum_wait').replace('{ok}', okCount);
 }
 
+const evalSpecs = [
+  ['ev_1', 39, 41, 'st_1'],
+  ['ev_2', 30, 34, 'st_2'],
+  ['ev_3', 340, 360, 'st_3'],
+  ['ev_4', 1800, 1950, 'st_4'],
+  ['ev_5', 4.4, 4.8, 'st_5'],
+  ['ev_6', 3.6, 3.9, 'st_6']
+];
+
 function evalRow(input, minV, maxV, cellId) {
   const cell = document.getElementById(cellId);
   if (input.value === '') {
     cell.innerHTML = `<span class="status-pill pill-wait">${t('ev_open')}</span>`;
-    return;
+  } else {
+    const v = parseFloat(input.value);
+    cell.innerHTML = (v >= minV && v <= maxV)
+      ? `<span class="status-pill pill-ok">${t('ev_pass')}</span>`
+      : `<span class="status-pill pill-err">${t('ev_fail')}</span>`;
   }
-  const v = parseFloat(input.value);
-  cell.innerHTML = (v >= minV && v <= maxV)
-    ? `<span class="status-pill pill-ok">${t('ev_pass')}</span>`
-    : `<span class="status-pill pill-err">${t('ev_fail')}</span>`;
+  updateDiploma();
 }
 
 function evalAllRows() {
-  [['ev_1', 39, 41, 'st_1'], ['ev_2', 30, 34, 'st_2'], ['ev_3', 340, 360, 'st_3'],
-   ['ev_4', 1800, 1950, 'st_4'], ['ev_5', 4.4, 4.8, 'st_5'], ['ev_6', 3.6, 3.9, 'st_6']]
-    .forEach(([id, mn, mx, st]) => evalRow(document.getElementById(id), mn, mx, st));
+  evalSpecs.forEach(([id, mn, mx, st]) => evalRow(document.getElementById(id), mn, mx, st));
+}
+
+function updateDiploma() {
+  const allPass = evalSpecs.every(([id, mn, mx]) => {
+    const raw = document.getElementById(id).value;
+    if (raw === '') return false;
+    const v = parseFloat(raw);
+    return v >= mn && v <= mx;
+  });
+  const box = document.getElementById('diplomaBox');
+  if (allPass) {
+    box.classList.add('visible');
+    const name = document.getElementById('inp_student').value.trim() || (currentLang === 'en' ? 'Technician' : 'Asentaja');
+    const machine = document.getElementById('inp_machine').value.trim() || 'K3V112DT';
+    document.getElementById('dipBody').innerHTML = t('dip_body').replace('{name}', name).replace('{machine}', machine);
+    const d = new Date();
+    document.getElementById('dipDate').textContent = (currentLang === 'en' ? 'Date: ' : 'Päivämäärä: ') + d.toLocaleDateString(currentLang === 'en' ? 'en-GB' : 'fi-FI');
+  } else {
+    box.classList.remove('visible');
+  }
 }
 
 function loadScenario(type) {
@@ -1317,6 +1421,16 @@ function swLoop() {
   swRafId = requestAnimationFrame(swLoop);
 }
 
+// Välilyönti (Space) -pikanäppäin sekuntikellolle (Taso 1:n mukainen)
+document.addEventListener('keydown', (e) => {
+  if (e.code === 'Space' && document.getElementById('tab4').classList.contains('active')) {
+    if (document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT') {
+      e.preventDefault();
+      toggleStopwatch();
+    }
+  }
+});
+
 function updateSim() {
   const lever = parseFloat(document.getElementById('in_lever').value);
   const epprMa = parseFloat(document.getElementById('in_eppr').value);
@@ -1408,12 +1522,10 @@ function drawPQCurve(r1, r2, lever, pow1, pow2, epprMa, pilotBar, nfc1, nfc2, rv
     ctx.fillText(q + ' l/m', padL - 6, y + 4);
   }
 
-  // RV limit vertical line
   const rvX = padL + (rvLimit / 350) * plotW;
   ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = rvLimit < 300 ? '#f59e0b' : '#ef4444'; ctx.lineWidth = 1.6;
   ctx.beginPath(); ctx.moveTo(rvX, padT); ctx.lineTo(rvX, padT + plotH); ctx.stroke(); ctx.restore();
 
-  // P1 & P2 curves
   [['#38bdf8', pow1, nfc1, forceP1NfcLeak], ['#fb923c', pow2, nfc2, false]].forEach(([col, pw, nf, lk]) => {
     ctx.strokeStyle = col; ctx.lineWidth = 2.5; ctx.beginPath();
     for (let p = 15; p <= rvLimit; p += 5) {
@@ -1439,37 +1551,237 @@ function drawExcavator(progress) {
   const ctx = cvs.getContext('2d');
   const w = cvs.width, h = cvs.height;
   ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
-  const groundY = 224;
-  ctx.fillStyle = '#334155'; ctx.fillRect(20, groundY, w - 40, 14);
+
+  ctx.fillStyle = '#0f172a';
+  ctx.fillRect(0, 0, w, h);
+
   const mode = document.getElementById('testModeSelect').value;
-  ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
-  ctx.fillText(`Testi: ${mode} — ${Math.round(progress * 100)} %`, 20, 22);
+  const modeLabels = currentLang === 'en' ? {
+    stick_both: 'Test 1: Stick-In Stroke (P1+P2): ',
+    boom_p1: 'Test 2: Boom Up Only (P1): ',
+    stick_p2: 'Test 3: Stick Only (P2 Single-Pump): ',
+    track_p1: 'Test 4A: Left Track (P1): ',
+    track_p2: 'Test 4B: Right Track (P2): '
+  } : {
+    stick_both: 'Testi 1: Kaivuuvarren sisäänveto (P1+P2): ',
+    boom_p1: 'Testi 2: Pelkkä nostopuomi ylös (P1): ',
+    stick_p2: 'Testi 3: Pelkkä kaivuuvarsi (P2 1-pumppu): ',
+    track_p1: 'Testi 4A: Vasen telaketju (P1): ',
+    track_p2: 'Testi 4B: Oikea telaketju (P2): '
+  };
+  const modeTxt = modeLabels[mode] || modeLabels.stick_both;
 
-  // Track & Body
-  ctx.fillStyle = '#334155'; ctx.strokeStyle = '#020617'; ctx.lineWidth = 1.6;
-  ctx.beginPath(); ctx.roundRect(78, 191, 196, 32, 16); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#facc15';
-  ctx.beginPath(); ctx.roundRect(82, 132, 126, 50, 6); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#cbd5e1';
+  ctx.font = '12.5px sans-serif';
+  ctx.textAlign = 'left';
+  ctx.fillText(modeTxt, 20, 24);
+  const txtW = ctx.measureText(modeTxt).width;
+  ctx.fillStyle = (mode === 'stick_p2' || mode === 'track_p2') ? '#fb923c' : '#38bdf8';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.fillText(Math.round(progress * 100) + ' %', 22 + txtW, 24);
+
+  const groundY = 224;
   ctx.fillStyle = '#334155';
-  ctx.beginPath(); ctx.roundRect(190, 108, 56, 42, 4); ctx.fill(); ctx.stroke();
+  ctx.fillRect(20, groundY, w - 40, 14);
+  ctx.strokeStyle = '#64748b';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(20, groundY); ctx.lineTo(w - 20, groundY); ctx.stroke();
 
-  const boomProg = mode === 'boom_p1' ? progress : 0.45;
-  const stickProg = (mode === 'stick_both' || mode === 'stick_p2') ? progress : 0.25;
+  function drawHydraulicCylinder(x1, y1, x2, y2, barrelRadius, rodRadius, barrelRatio, colorMode) {
+    const dx = x2 - x1;
+    const dy = y2 - y1;
+    const len = Math.hypot(dx, dy);
+    const angle = Math.atan2(dy, dx);
+
+    ctx.save();
+    ctx.translate(x1, y1);
+    ctx.rotate(angle);
+
+    ctx.fillStyle = '#cbd5e1';
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.roundRect(0, -rodRadius, len, rodRadius * 2, 2);
+    ctx.fill();
+    ctx.stroke();
+
+    const barrelLen = len * barrelRatio;
+    const grad = ctx.createLinearGradient(0, -barrelRadius, 0, barrelRadius);
+    if (colorMode === 'p1') {
+      grad.addColorStop(0, '#0284c7');
+      grad.addColorStop(0.5, '#38bdf8');
+      grad.addColorStop(1, '#0369a1');
+    } else if (colorMode === 'p2') {
+      grad.addColorStop(0, '#ea580c');
+      grad.addColorStop(0.5, '#fb923c');
+      grad.addColorStop(1, '#9a3412');
+    } else {
+      grad.addColorStop(0, '#475569');
+      grad.addColorStop(0.5, '#64748b');
+      grad.addColorStop(1, '#1e293b');
+    }
+    ctx.fillStyle = grad;
+    ctx.strokeStyle = colorMode !== 'off' ? '#f8fafc' : '#020617';
+    ctx.lineWidth = 1.4;
+    ctx.beginPath();
+    ctx.roundRect(0, -barrelRadius, barrelLen, barrelRadius * 2, 3);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = '#f59e0b';
+    ctx.beginPath(); ctx.arc(0, 0, barrelRadius * 0.85, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(len, 0, rodRadius * 1.4, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.restore();
+  }
+
+  const isTrackMode = (mode === 'track_p1' || mode === 'track_p2');
+  const trackX = 78, trackY = 191, trackW = 196, trackH = 32;
+  ctx.fillStyle = '#334155';
+  ctx.strokeStyle = mode === 'track_p1' ? '#38bdf8' : (mode === 'track_p2' ? '#fb923c' : '#020617');
+  ctx.lineWidth = isTrackMode ? 2.2 : 1.6;
+  ctx.beginPath();
+  ctx.roundRect(trackX, trackY, trackW, trackH, 16);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 2;
+  ctx.setLineDash([5, 3]);
+  ctx.lineDashOffset = isTrackMode ? -(progress * 120) : 0;
+  ctx.beginPath();
+  ctx.roundRect(trackX - 1, trackY - 1, trackW + 2, trackH + 2, 17);
+  ctx.stroke();
+  ctx.setLineDash([]);
+
+  [trackX + 18, trackX + trackW - 18].forEach((wx) => {
+    ctx.fillStyle = '#475569';
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(wx, trackY + trackH / 2, 12, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#1e293b';
+    ctx.beginPath(); ctx.arc(wx, trackY + trackH / 2, 6, 0, Math.PI * 2); ctx.fill();
+  });
+
+  ctx.fillStyle = '#1e293b';
+  ctx.strokeStyle = '#020617';
+  ctx.fillRect(128, 183, 94, 8);
+  ctx.strokeRect(128, 183, 94, 8);
+
+  ctx.fillStyle = '#eab308';
+  ctx.strokeStyle = '#020617';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(64, 142);
+  ctx.quadraticCurveTo(54, 161, 62, 182);
+  ctx.lineTo(84, 182);
+  ctx.lineTo(84, 138);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#facc15';
+  ctx.beginPath();
+  ctx.roundRect(82, 132, 126, 50, [6, 4, 2, 2]);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#eab308';
+  ctx.beginPath();
+  ctx.roundRect(72, 119, 86, 14, [5, 5, 0, 0]);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#eab308';
+  ctx.beginPath();
+  ctx.moveTo(182, 180);
+  ctx.lineTo(186, 111);
+  ctx.quadraticCurveTo(188, 104, 196, 104);
+  ctx.lineTo(246, 104);
+  ctx.quadraticCurveTo(254, 105, 256, 114);
+  ctx.lineTo(262, 174);
+  ctx.quadraticCurveTo(262, 181, 252, 182);
+  ctx.lineTo(182, 182);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#334155';
+  ctx.beginPath();
+  ctx.moveTo(192, 148);
+  ctx.lineTo(194, 110);
+  ctx.lineTo(244, 110);
+  ctx.lineTo(252, 152);
+  ctx.lineTo(222, 148);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  const boomProg = (mode === 'boom_p1') ? progress : 0.48;
+  const stickProg = (mode === 'stick_both' || mode === 'stick_p2') ? progress : 0.28;
+
   const footX = 212, footY = 148;
-  const a1 = (-14 - boomProg * 42) * Math.PI / 180;
-  const eX = footX + Math.cos(a1) * 98, eY = footY + Math.sin(a1) * 98;
-  const a2 = a1 + 28 * Math.PI / 180;
-  const tX = eX + Math.cos(a2) * 128, tY = eY + Math.sin(a2) * 128;
-  const sa = a2 + (34 + stickProg * 64) * Math.PI / 180;
-  const sX = tX + Math.cos(sa) * 110, sY = tY + Math.sin(sa) * 110;
+  const liftAngle = (-14 - boomProg * 42) * (Math.PI / 180);
+  const elbowX = footX + Math.cos(liftAngle) * 98;
+  const elbowY = footY + Math.sin(liftAngle) * 98;
+  const upperBoomAngle = liftAngle + 28 * (Math.PI / 180);
+  const boomTipX = elbowX + Math.cos(upperBoomAngle) * 128;
+  const boomTipY = elbowY + Math.sin(upperBoomAngle) * 128;
 
-  ctx.strokeStyle = '#facc15'; ctx.lineWidth = 14; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.moveTo(footX, footY); ctx.lineTo(eX, eY); ctx.lineTo(tX, tY); ctx.stroke();
-  ctx.lineWidth = 10;
-  ctx.beginPath(); ctx.moveTo(tX, tY); ctx.lineTo(sX, sY); ctx.stroke();
-  ctx.strokeStyle = '#64748b'; ctx.lineWidth = 6;
-  ctx.beginPath(); ctx.moveTo(sX, sY); ctx.lineTo(sX - 18, sY + 26); ctx.stroke();
+  const stickAngle = upperBoomAngle + (34 + stickProg * 64) * (Math.PI / 180);
+  const stickTopX = boomTipX - Math.cos(stickAngle) * 36;
+  const stickTopY = boomTipY - Math.sin(stickAngle) * 36;
+  const stickTipX = boomTipX + Math.cos(stickAngle) * 112;
+  const stickTipY = boomTipY + Math.sin(stickAngle) * 112;
+
+  ctx.fillStyle = '#facc15';
+  ctx.strokeStyle = '#020617';
+  ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.moveTo(footX - 6, footY + 8);
+  ctx.lineTo(elbowX - 8, elbowY + 14);
+  ctx.lineTo(boomTipX, boomTipY + 8);
+  ctx.lineTo(boomTipX + 4, boomTipY - 8);
+  ctx.lineTo(elbowX + 4, elbowY - 14);
+  ctx.lineTo(footX + 6, footY - 10);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  const boomCylColor = (mode === 'boom_p1') ? 'p1' : 'off';
+  const armCylColor = (mode === 'stick_both') ? 'p1' : (mode === 'stick_p2' ? 'p2' : 'off');
+
+  drawHydraulicCylinder(232, 174, elbowX - 6, elbowY + 8, 7.5, 4.2, 0.54, boomCylColor);
+  drawHydraulicCylinder(elbowX + 18, elbowY - 13, stickTopX, stickTopY, 6.8, 3.8, 0.52, armCylColor);
+
+  ctx.fillStyle = '#facc15';
+  ctx.strokeStyle = '#020617';
+  ctx.beginPath();
+  ctx.moveTo(stickTopX - 5, stickTopY - 4);
+  ctx.lineTo(boomTipX + 8, boomTipY - 6);
+  ctx.lineTo(stickTipX + 5, stickTipY);
+  ctx.lineTo(stickTipX - 5, stickTipY + 3);
+  ctx.lineTo(boomTipX - 7, boomTipY + 7);
+  ctx.lineTo(stickTopX + 5, stickTopY + 5);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.save();
+  ctx.translate(stickTipX, stickTipY);
+  ctx.rotate(stickAngle - Math.PI * 0.42);
+  ctx.fillStyle = '#475569';
+  ctx.strokeStyle = '#020617';
+  ctx.beginPath();
+  ctx.moveTo(-4, -2);
+  ctx.lineTo(14, -8);
+  ctx.quadraticCurveTo(36, 18, 2, 42);
+  ctx.lineTo(-16, 48);
+  ctx.lineTo(-10, 34);
+  ctx.quadraticCurveTo(2, 22, -4, -2);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
 }
 
 function updateSchematicLive(actP1, actP2, epprMa, r1, r2, pilotBar, rvLimit, engineRpm) {
@@ -1526,7 +1838,9 @@ function updateSchematicLive(actP1, actP2, epprMa, r1, r2, pilotBar, rvLimit, en
 function highlightSchematic(circuit) {
   activeCircuit = circuit;
   const mapKey = { all: 'sch_all', pilot: 'sch_pilot', eppr: 'sch_eppr', nfc: 'sch_nfc', power: 'sch_power' };
-  document.getElementById('schemInfoBox').innerHTML = t(mapKey[circuit] || 'sch_all');
+  const box = document.getElementById('schemInfoBox');
+  box.className = 'pokayoke-box';
+  box.innerHTML = t(mapKey[circuit] || 'sch_all');
   document.querySelectorAll('.schem-group').forEach(g => {
     g.style.opacity = (circuit === 'all' || g.dataset.circuit === circuit) ? '1' : '0.22';
   });
