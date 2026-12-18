@@ -264,6 +264,9 @@
     border: 1px solid #475569;
     border-radius: 8px;
   }
+  #svg_spool_front, #svg_spool_rear {
+    transition: transform 0.2s ease-out;
+  }
 
   table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
   th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
@@ -730,7 +733,7 @@
             </div>
             <div class="slider-row">
               <label><span data-i18n="sl_eppr">EPPR-virta Psv (ECU)</span><span id="lbl_eppr">220 mA</span></label>
-              <input type="range" id="in_eppr" min="0" max="600" value="220" oninput="updateSim()">
+              <input type="range" id="in_eppr" min="0" max="600" value="220" oninput="forceEpprOpen=false; updateSim()">
             </div>
             <div class="slider-row">
               <label><span data-i18n="sl_pilot">Esiohjaus a3 (Ruuvi 1)</span><span id="lbl_pilot">40 bar</span></label>
@@ -1164,7 +1167,7 @@ const I18N = {
     btn_print: 'Print / Save PDF',
     t5_intro: 'Enter final inspection values.',
     f_student: 'Student / Technician:',
-    ph_student: 'First &amp; Last Name',
+    ph_student: 'First & Last Name',
     f_machine: 'Machine / Pump Unit:',
     f_temp: 'Hydraulic Oil Temp (°C):',
     ph_temp: 'e.g. 51 °C',
@@ -1203,6 +1206,8 @@ function setLang(lang) {
     const k = el.getAttribute('data-i18n');
     if (I18N[lang][k]) el.innerHTML = I18N[lang][k];
   });
+  document.getElementById('inp_student').placeholder = t('ph_student');
+  document.getElementById('inp_temp').placeholder = t('ph_temp');
   document.getElementById('btnSwToggle').textContent = swRunning ? t('btn_sw_stop') : t('btn_sw_start');
   checkPokayoke();
   verifyGauge('a1', '400bar');
@@ -1483,6 +1488,7 @@ function updateSim() {
   const lever = parseFloat(document.getElementById('in_lever').value);
   const rvLimit = parseFloat(document.getElementById('in_rv').value);
   const epprMa = parseFloat(document.getElementById('in_eppr').value);
+  const effEppr = forceEpprOpen ? 0 : epprMa;
   const pilotBar = parseFloat(document.getElementById('in_pilot').value);
 
   const demand1 = parseFloat(document.getElementById('in_load1').value);
@@ -1495,7 +1501,7 @@ function updateSim() {
 
   document.getElementById('lbl_lever').textContent = lever.toFixed(0) + ' %';
   document.getElementById('lbl_rv').textContent = rvLimit.toFixed(0) + ' bar';
-  document.getElementById('lbl_eppr').textContent = epprMa.toFixed(0) + ' mA';
+  document.getElementById('lbl_eppr').textContent = effEppr.toFixed(0) + ' mA';
   document.getElementById('lbl_pilot').textContent = pilotBar.toFixed(0) + ' bar';
   document.getElementById('lbl_load1').textContent = demand1.toFixed(0) + ' bar';
   document.getElementById('lbl_pow1').textContent = pow1.toFixed(0) + ' %';
@@ -1505,15 +1511,15 @@ function updateSim() {
   document.getElementById('lbl_nfc2').textContent = fmtNum(nfc2, 1) + ' bar';
 
   const pInit = Math.min((demand1 + demand2) / 2.0, rvLimit);
-  const pre1 = computeSinglePump(pInit, demand1, lever, pow1, epprMa, pilotBar, nfc1, rvLimit, false, forceP1NfcLeak);
-  const pre2 = computeSinglePump(pInit, demand2, lever, pow2, epprMa, pilotBar, nfc2, rvLimit, forceP2NfcStuck, false);
+  const pre1 = computeSinglePump(pInit, demand1, lever, pow1, effEppr, pilotBar, nfc1, rvLimit, false, forceP1NfcLeak);
+  const pre2 = computeSinglePump(pInit, demand2, lever, pow2, effEppr, pilotBar, nfc2, rvLimit, forceP2NfcStuck, false);
   const pCrossAvg = (pre1.actP + pre2.actP) / 2.0;
 
-  const r1 = computeSinglePump(pCrossAvg, demand1, lever, pow1, epprMa, pilotBar, nfc1, rvLimit, false, forceP1NfcLeak);
-  const r2 = computeSinglePump(pCrossAvg, demand2, lever, pow2, epprMa, pilotBar, nfc2, rvLimit, forceP2NfcStuck, false);
+  const r1 = computeSinglePump(pCrossAvg, demand1, lever, pow1, effEppr, pilotBar, nfc1, rvLimit, false, forceP1NfcLeak);
+  const r2 = computeSinglePump(pCrossAvg, demand2, lever, pow2, effEppr, pilotBar, nfc2, rvLimit, forceP2NfcStuck, false);
 
   let engineRpm = 1900;
-  if (epprMa < 50 && lever > 20) {
+  if (effEppr < 50 && lever > 20) {
     const excessLoad = Math.max(0, (r1.actP * r1.q + r2.actP * r2.q) - 52000);
     engineRpm = Math.max(1220, Math.round(1900 - excessLoad / 65));
   }
@@ -1534,9 +1540,9 @@ function updateSim() {
   document.getElementById('kpi_t_stick2').textContent = fmtNum(timeStickP2, 2) + ' s';
   document.getElementById('kpi_t_stick').textContent = fmtNum(timeStickBoth, 2) + ' s';
 
-  drawPQCurve(r1.actP, r2.actP, r1, r2, lever, pow1, pow2, epprMa, pilotBar, nfc1, nfc2, rvLimit);
+  drawPQCurve(r1.actP, r2.actP, r1, r2, lever, pow1, pow2, effEppr, pilotBar, nfc1, nfc2, rvLimit);
   drawRealisticExcavator(strokeProgress);
-  updateSchematicLive(r1.actP, r2.actP, epprMa, r1, r2, pilotBar);
+  updateSchematicLive(r1.actP, r2.actP, effEppr, r1, r2, pilotBar);
 }
 
 function drawPQCurve(actP1, actP2, r1, r2, lever, pow1, pow2, epprMa, pilotBar, nfc1, nfc2, rvLimit) {
@@ -1700,6 +1706,28 @@ function updateSchematicLive(actP1, actP2, epprMa, r1, r2, pilotBar) {
     document.getElementById('svg_txt_pi2').textContent = 'Pi2: ' + r2.pi.toFixed(1) + 'b';
     document.getElementById('svg_txt_q1').textContent = 'P1: ' + q1 + ' l/m';
     document.getElementById('svg_txt_q2').textContent = 'P2: ' + q2 + ' l/m';
+
+    const clamp01 = (v) => Math.max(0, Math.min(1, v));
+    const normQ1 = clamp01((r1.q - 40) / (216 - 40));
+    const normQ2 = clamp01((r2.q - 40) / (216 - 40));
+
+    // Säätökarat (±7 px siirtymä)
+    document.getElementById('svg_spool_front').setAttribute('transform', `translate(${(255 + (normQ1 - 0.5) * 14).toFixed(1)}, 332)`);
+    document.getElementById('svg_spool_rear').setAttribute('transform', `translate(${(691 - (normQ2 - 0.5) * 14).toFixed(1)}, 332)`);
+
+    // Vinolevyt lukittuna nivelpisteisiin (357, 408) ja (703, 408)
+    const L = 181;
+    const degToRad = Math.PI / 180;
+    const angle1 = (24 + normQ1 * 18) * degToRad;
+    const angle2 = (24 + normQ2 * 18) * degToRad;
+
+    const swashP1 = document.getElementById('svg_swash_p1');
+    swashP1.setAttribute('x2', (357 + Math.cos(angle1) * L).toFixed(1));
+    swashP1.setAttribute('y2', (408 + Math.sin(angle1) * L).toFixed(1));
+
+    const swashP2 = document.getElementById('svg_swash_p2');
+    swashP2.setAttribute('x2', (703 - Math.cos(angle2) * L).toFixed(1));
+    swashP2.setAttribute('y2', (408 + Math.sin(angle2) * L).toFixed(1));
   }
 }
 
