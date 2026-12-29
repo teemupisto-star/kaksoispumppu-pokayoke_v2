@@ -11,44 +11,22 @@
 <title>Kaksoispumpun P1 &amp; P2 Säätö &amp; Vianhaku — Taso 2</title>
 <style>
   :root {
-    --bg: #0b1120;
-    --panel: #162033;
-    --panel-2: #1e293b;
-    --line: #334155;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --p1: #38bdf8;
-    --p2: #fb923c;
-    --warn: #f59e0b;
-    --ok: #22c55e;
-    --danger: #ef4444;
-    --eppr: #c084fc;
+    --bg: #0b1120; --panel: #162033; --panel-2: #1e293b; --line: #334155;
+    --text: #f8fafc; --muted: #94a3b8; --p1: #38bdf8; --p2: #fb923c;
+    --warn: #f59e0b; --ok: #22c55e; --danger: #ef4444; --eppr: #c084fc;
   }
   *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
   body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
   header {
-    background: #050914;
-    border-bottom: 2px solid var(--warn);
-    padding: 14px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
+    background: #050914; border-bottom: 2px solid var(--warn); padding: 14px 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
   }
   header h1 { margin: 0; font-size: 1.2rem; color: var(--warn); }
   header p { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
   .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .btn {
-    border: 1px solid var(--line);
-    background: var(--panel-2);
-    color: var(--text);
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 0.84rem;
-    cursor: pointer;
-    text-decoration: none;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    padding: 7px 12px; border-radius: 6px; font-weight: 700; font-size: 0.84rem; cursor: pointer; text-decoration: none;
   }
   .btn.active { background: var(--warn); color: #050914; border-color: var(--warn); }
   .btn-ok { background: var(--ok); color: #051109; border-color: var(--ok); }
@@ -56,79 +34,33 @@
   .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
   .btn-p1 { background: var(--p1); color: #04131c; border-color: var(--p1); }
   #errBar {
-    display: none;
-    background: #7f1d1d;
-    color: #fecaca;
-    padding: 10px 20px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 0.85rem;
-    border-bottom: 1px solid #f87171;
+    display: none; background: #7f1d1d; color: #fecaca; padding: 10px 20px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; border-bottom: 1px solid #f87171;
   }
   nav.tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 10px 16px 0;
-    background: #050914;
-    border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 0;
+    background: #050914; border-bottom: 1px solid var(--line);
   }
   nav.tabs button.tab-btn {
-    background: var(--panel);
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-bottom: none;
-    border-radius: 8px 8px 0 0;
-    padding: 9px 14px;
-    font-weight: 700;
-    cursor: pointer;
+    background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-bottom: none;
+    border-radius: 8px 8px 0 0; padding: 9px 14px; font-weight: 700; cursor: pointer;
   }
-  nav.tabs button.tab-btn.active {
-    background: var(--bg);
-    color: var(--warn);
-    border-color: var(--warn);
-  }
+  nav.tabs button.tab-btn.active { background: var(--bg); color: var(--warn); border-color: var(--warn); }
   main { max-width: 1340px; margin: 0 auto; padding: 18px; }
   .page { display: none; }
   .page.active { display: block; }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   @media (max-width: 980px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
   .telemetry {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    background: #070d1a;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin-bottom: 12px;
-    font-size: 0.86rem;
+    display: flex; flex-wrap: wrap; gap: 14px; background: #070d1a; border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.86rem;
   }
-  .callout {
-    border-left: 4px solid var(--warn);
-    background: rgba(245, 158, 11, 0.12);
-    padding: 10px 14px;
-    border-radius: 6px;
-    margin: 10px 0;
-    font-size: 0.9rem;
-  }
+  .callout { border-left: 4px solid var(--warn); background: rgba(245, 158, 11, 0.12); padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 0.9rem; }
   .callout.ok { border-left-color: var(--ok); background: rgba(34, 197, 94, 0.12); }
   .callout.err { border-left-color: var(--danger); background: rgba(239, 68, 68, 0.14); }
-  #isoSvg {
-    width: 100%;
-    height: auto;
-    display: block;
-    background: #070d1a;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
+  #isoSvg { width: 100%; height: auto; display: block; background: #070d1a; border: 1px solid var(--line); border-radius: 8px; }
   .hotspot { cursor: pointer; }
   .hotspot:hover { filter: drop-shadow(0 0 6px #fbbf24); }
   .ctrl-box { background: #070d1a; border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
@@ -145,64 +77,26 @@
   .kpi { background: #070d1a; border: 1px solid var(--line); border-radius: 8px; padding: 8px; text-align: center; }
   .kpi .v { font-weight: 800; color: var(--p1); font-size: 0.96rem; }
   .kpi .l { color: var(--muted); font-size: 0.72rem; }
-  canvas.view {
-    width: 100%;
-    display: block;
-    background: #070d1a;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
+  canvas.view { width: 100%; display: block; background: #070d1a; border: 1px solid var(--line); border-radius: 8px; }
   #pqCanvas { height: 210px; margin-bottom: 10px; }
-  #excavatorCanvas { height: 245px; }
+  #excavatorCanvas { height: 255px; }
   .timer-bar {
-    margin-top: 10px;
-    background: #0d1629;
-    border: 1px solid var(--warn);
-    border-radius: 8px;
-    padding: 10px 12px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    margin-top: 10px; background: #0d1629; border: 1px solid var(--warn); border-radius: 8px;
+    padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
   }
-  .timer-val {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 1.5rem;
-    font-weight: 900;
-    color: #4ade80;
-  }
+  .timer-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.5rem; font-weight: 900; color: #4ade80; }
   table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
   th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
   th { background: #070d1a; color: var(--warn); }
   input.in, select.in, textarea.in {
-    width: 100%;
-    background: #070d1a;
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 7px 9px;
+    width: 100%; background: #070d1a; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px;
   }
   .pill { padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
   .pill.ok { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
   .pill.err { background: rgba(239, 68, 68, 0.2); color: #f87171; }
   .pill.wait { background: rgba(148, 163, 184, 0.2); color: #cbd5e1; }
-  .step {
-    background: #070d1a;
-    border: 1px solid var(--line);
-    border-left: 4px solid var(--p1);
-    border-radius: 8px;
-    padding: 12px;
-    margin-bottom: 10px;
-  }
-  .site-footer {
-    text-align: center;
-    padding: 16px 20px 24px;
-    font-size: 0.78rem;
-    color: var(--muted);
-    border-top: 1px solid var(--line);
-    margin-top: 24px;
-  }
+  .step { background: #070d1a; border: 1px solid var(--line); border-left: 4px solid var(--p1); border-radius: 8px; padding: 12px; margin-bottom: 10px; }
+  .site-footer { text-align: center; padding: 16px 20px 24px; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--line); margin-top: 24px; }
   .site-footer a { color: var(--p1); text-decoration: none; }
   @media print {
     header, nav.tabs, #errBar, .no-print, .site-footer { display: none !important; }
@@ -239,7 +133,6 @@
 </nav>
 
 <main>
-  <!-- 1. KAAVIO -->
   <section id="l2_tab1" class="page active">
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
@@ -265,6 +158,15 @@
 
       <svg id="isoSvg" viewBox="0 0 1060 660">
         <defs>
+          <marker id="arrRed" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444"/>
+          </marker>
+          <marker id="arrGrn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#22c55e"/>
+          </marker>
+          <marker id="arrPur" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+          </marker>
           <g id="tri-u"><polygon points="-5,5 5,5 0,-5" fill="#38bdf8"/></g>
           <g id="tri-r"><polygon points="-5,-4 -5,4 5,0" fill="#38bdf8"/></g>
           <g id="tri-l"><polygon points="5,-4 5,4 -5,0" fill="#38bdf8"/></g>
@@ -282,19 +184,21 @@
         <rect x="475" y="130" width="110" height="105" fill="#1e293b" stroke="#64748b" stroke-width="1.4"/>
 
         <g class="grp" data-c="power">
-          <line x1="468" y1="455" x2="468" y2="55" stroke="#ef4444" stroke-width="2.4"/>
+          <line x1="468" y1="455" x2="468" y2="55" stroke="#ef4444" stroke-width="2.4" marker-end="url(#arrRed)"/>
           <text x="456" y="62" fill="#f8fafc" font-size="14" font-weight="700" text-anchor="end">A1</text>
-          <line x1="592" y1="455" x2="592" y2="55" stroke="#ef4444" stroke-width="2.4"/>
+          <line x1="592" y1="455" x2="592" y2="55" stroke="#ef4444" stroke-width="2.4" marker-end="url(#arrRed)"/>
           <text x="604" y="62" fill="#f8fafc" font-size="14" font-weight="700">A2</text>
           <g class="hotspot" onclick="showPart('rv')">
             <line x1="468" y1="108" x2="345" y2="108" stroke="#ef4444" stroke-width="1.8"/>
             <rect x="315" y="94" width="30" height="28" fill="#0f172a" stroke="#ef4444" stroke-width="1.6"/>
+            <line x1="319" y1="120" x2="341" y2="96" stroke="#ef4444" stroke-width="1.3" marker-end="url(#arrRed)"/>
             <use href="#tank" x="330" y="146"/>
             <text id="s_rv1" x="288" y="102" fill="#f87171" font-size="11" font-weight="700" text-anchor="end">RV1: 350 bar</text>
           </g>
           <g class="hotspot" onclick="showPart('rv')">
             <line x1="592" y1="108" x2="715" y2="108" stroke="#ef4444" stroke-width="1.8"/>
             <rect x="715" y="94" width="30" height="28" fill="#0f172a" stroke="#ef4444" stroke-width="1.6"/>
+            <line x1="719" y1="120" x2="741" y2="96" stroke="#ef4444" stroke-width="1.3" marker-end="url(#arrRed)"/>
             <use href="#tank" x="730" y="146"/>
             <text id="s_rv2" x="772" y="102" fill="#f87171" font-size="11" font-weight="700">RV2: 350 bar</text>
           </g>
@@ -322,7 +226,7 @@
           <circle cx="715" cy="485" r="18" fill="#0f172a" stroke="#22c55e" stroke-width="2"/>
           <text x="742" y="482" fill="#4ade80" font-size="13" font-weight="700">40k</text>
           <polyline points="715,467 715,452 855,452 855,615" fill="none" stroke="#22c55e" stroke-width="2"/>
-          <polyline points="855,560 1015,560 1015,92 528,92 528,146" fill="none" stroke="#22c55e" stroke-width="1.8"/>
+          <polyline points="855,560 1015,560 1015,92 528,92 528,146" fill="none" stroke="#22c55e" stroke-width="1.8" marker-end="url(#arrGrn)"/>
           <g class="hotspot" onclick="showPart('screw1')">
             <rect x="738" y="522" width="26" height="26" fill="#1e293b" stroke="#22c55e" stroke-width="1.6"/>
             <text x="772" y="572" fill="#f59e0b" font-size="11" font-weight="700">Ruuvi 1 ⓘ</text>
@@ -334,8 +238,8 @@
           <text id="s_psv" x="458" y="142" fill="#c084fc" font-size="11.5" font-weight="700" text-anchor="end">Psv: 220mA</text>
           <text id="s_a4" x="602" y="142" fill="#c084fc" font-size="11.5" font-weight="700">a4: 5.8 bar</text>
           <rect x="512" y="146" width="32" height="48" fill="#0f172a" stroke="#c084fc" stroke-width="1.8"/>
-          <polyline points="564,254 145,254 145,295" fill="none" stroke="#c084fc" stroke-width="2"/>
-          <polyline points="564,254 915,254 915,295" fill="none" stroke="#c084fc" stroke-width="2"/>
+          <polyline points="544,254 145,254 145,295" fill="none" stroke="#c084fc" stroke-width="2" marker-end="url(#arrPur)"/>
+          <polyline points="544,254 915,254 915,295" fill="none" stroke="#c084fc" stroke-width="2" marker-end="url(#arrPur)"/>
         </g>
 
         <g class="grp" data-c="nfc">
@@ -395,7 +299,6 @@
     </div>
   </section>
 
-  <!-- 2. EPPR & KUORMITUS -->
   <section id="l2_tab2" class="page">
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
@@ -429,7 +332,7 @@
           <div id="diagBox" class="callout ok">Tasapainossa.</div>
           <div class="timer-bar">
             <select id="modeSel" class="in" style="max-width:260px;" onchange="resetTimer()">
-              <option value="stick_both">Kaivuuvarsi P1+P2</option>
+              <option value="stick_both">Kaivuuvarsi + kauha P1+P2</option>
               <option value="boom_p1">Nostopuomi P1</option>
               <option value="stick_p2">Kaivuuvarsi P2</option>
               <option value="track_p1">Vasen tela P1</option>
@@ -459,7 +362,6 @@
     </div>
   </section>
 
-  <!-- 3. PÖYTÄKIRJA -->
   <section id="l2_tab3" class="page">
     <div class="card">
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
@@ -486,7 +388,6 @@
     </div>
   </section>
 
-  <!-- 4. TOIMINTAKETJU -->
   <section id="l2_tab4" class="page">
     <div class="card">
       <h2 style="margin-top:0; color:var(--p1);">Toimintaketju (Poka-Yoke)</h2>
@@ -497,14 +398,11 @@
     </div>
   </section>
 
-  <!-- 5. MUISTIINPANOT -->
   <section id="l2_tab5" class="page">
     <div class="card">
       <h2 style="margin-top:0; color:var(--p1);">Työpäiväkirja</h2>
       <textarea id="notesBox" class="in" rows="8" placeholder="Kirjaa havainnot, EPPR-arvot ja poikkeamat..." oninput="saveNotes()"></textarea>
-      <div style="margin-top:10px;">
-        <button class="btn" onclick="clearNotes()">Tyhjennä muistiinpanot</button>
-      </div>
+      <div style="margin-top:10px;"><button class="btn" onclick="clearNotes()">Tyhjennä muistiinpanot</button></div>
     </div>
   </section>
 </main>
@@ -518,7 +416,6 @@
 const KEY_L1 = "tredo_piston_pump_level1_passed";
 const KEY_L2 = "tredo_piston_pump_level2_passed";
 const KEY_NOTES = "tredo_piston_pump_level2_notes";
-
 const $ = (id) => document.getElementById(id);
 
 window.onerror = function(msg, _src, line) {
@@ -528,7 +425,7 @@ window.onerror = function(msg, _src, line) {
   b.textContent = `JS-virhe (rivi ${line}): ${msg}`;
 };
 
-let lang = "fi", circuit = "all", progress = 0;
+let lang = "fi", circuit = "all", progress = 0.35;
 let running = false, auto = false, startTs = 0, elapsed = 0, rafId = 0;
 let tBoom = 4.60, tStick = 3.74;
 
@@ -538,12 +435,8 @@ function setLang(l) {
   $("btnFi")?.classList.toggle("active", l === "fi");
   $("btnEn")?.classList.toggle("active", l === "en");
   $("ui_title").textContent = l === "fi" ? "KAKSOISPUMPUN P1 & P2 — TASO 2" : "DUAL-PUMP P1 & P2 — LEVEL 2";
-  $("ui_sub").textContent = l === "fi"
-    ? "EPPR-kuormituskäyrät • Kuormitusvianhaku • ISO 1219-1 -kaavio"
-    : "EPPR Load Curves • Load Diagnostics • ISO 1219-1 Schematic";
-  $("ui_svg_title").textContent = l === "fi"
-    ? "ISO 1219-1 -hydrauliikkakaavio (Taso 2)"
-    : "ISO 1219-1 Hydraulic Schematic (Level 2)";
+  $("ui_sub").textContent = l === "fi" ? "EPPR-kuormituskäyrät • Kuormitusvianhaku • ISO 1219-1 -kaavio" : "EPPR Load Curves • Load Diagnostics • ISO 1219-1 Schematic";
+  $("ui_svg_title").textContent = l === "fi" ? "ISO 1219-1 -hydrauliikkakaavio (Taso 2)" : "ISO 1219-1 Hydraulic Schematic (Level 2)";
   $("btnBackL1").textContent = l === "fi" ? "← Taso 1" : "← Level 1";
   sim();
 }
@@ -557,9 +450,7 @@ function openTab(id) {
 
 function setCircuit(c) {
   circuit = c;
-  document.querySelectorAll(".grp").forEach(g => {
-    g.style.opacity = (c === "all" || g.dataset.c === c) ? "1" : "0.22";
-  });
+  document.querySelectorAll(".grp").forEach(g => { g.style.opacity = (c === "all" || g.dataset.c === c) ? "1" : "0.22"; });
 }
 
 function showPart(part) {
@@ -622,7 +513,7 @@ function syncCanvas(cvs, w, h) {
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return ctx;
 }
-function syncCanvases() { syncCanvas($("pqCanvas"), 560, 210); syncCanvas($("excavatorCanvas"), 560, 245); }
+function syncCanvases() { syncCanvas($("pqCanvas"), 560, 210); syncCanvas($("excavatorCanvas"), 560, 255); }
 
 function roundRectPath(ctx, x, y, w, h, r) {
   const rad = Math.min(r, w / 2, h / 2);
@@ -637,6 +528,12 @@ function roundRectPath(ctx, x, y, w, h, r) {
   ctx.lineTo(x, y + rad);
   ctx.arc(x + rad, y + rad, rad, Math.PI, Math.PI * 1.5);
   ctx.closePath();
+}
+
+function drawPin(ctx, x, y, r = 4.2) {
+  ctx.fillStyle = "#e2e8f0";
+  ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.4; ctx.stroke();
 }
 
 function sim() {
@@ -712,9 +609,9 @@ function drawPQ(r1, r2, lev, p1, p2, eppr, pil, n1, n2) {
 }
 
 function drawExcavator(pr) {
-  const ctx = syncCanvas($("excavatorCanvas"), 560, 245);
+  const ctx = syncCanvas($("excavatorCanvas"), 560, 255);
   if (!ctx) return;
-  const w = 560, h = 245, p = Math.max(0, Math.min(1, pr));
+  const w = 560, h = 255, p = Math.max(0, Math.min(1, pr));
   const mode = $("modeSel")?.value || "stick_both";
 
   ctx.save();
@@ -722,49 +619,78 @@ function drawExcavator(pr) {
   ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 12px sans-serif";
   ctx.fillText(`Kaivinkone — ${mode} (${Math.round(p * 100)} %)`, 14, 22);
 
-  ctx.fillStyle = "#1e293b"; ctx.fillRect(0, 218, w, h - 218);
-  const trackX = mode.startsWith("track_") ? 56 + p * 36 : 56;
+  // Maataso
+  ctx.fillStyle = "#1e293b"; ctx.fillRect(0, 228, w, h - 228);
 
-  roundRectPath(ctx, trackX, 190, 174, 28, 14);
+  // Telasto + rullat
+  const trackX = mode.startsWith("track_") ? 48 + p * 34 : 48;
+  roundRectPath(ctx, trackX, 198, 178, 30, 15);
   ctx.fillStyle = "#334155"; ctx.fill();
-  ctx.strokeStyle = mode.startsWith("track_") ? "#38bdf8" : "#94a3b8"; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = "#070d1a";
-  for (let rx = trackX + 20; rx <= trackX + 154; rx += 26) {
-    ctx.beginPath(); ctx.arc(rx, 204, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = mode.startsWith("track_") ? "#38bdf8" : "#94a3b8"; ctx.lineWidth = 2.2; ctx.stroke();
+  for (let rx = trackX + 18; rx <= trackX + 160; rx += 24) {
+    ctx.fillStyle = "#0f172a"; ctx.beginPath(); ctx.arc(rx, 213, 6.5, 0, Math.PI * 2); ctx.fill();
+    ctx.strokeStyle = "#64748b"; ctx.lineWidth = 1.2; ctx.stroke();
   }
 
-  const bx = trackX + 8;
-  roundRectPath(ctx, bx, 146, 122, 42, 6);
+  // Ylävaunu + ohjaamo + vastapaino
+  const bx = trackX + 10;
+  roundRectPath(ctx, bx, 154, 126, 44, 6);
   ctx.fillStyle = "#eab308"; ctx.fill(); ctx.strokeStyle = "#020617"; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = "rgba(56,189,248,0.35)"; ctx.fillRect(bx + 80, 152, 32, 22); ctx.strokeRect(bx + 80, 152, 32, 22);
+  ctx.fillStyle = "rgba(56,189,248,0.35)"; ctx.fillRect(bx + 84, 160, 34, 22); ctx.strokeRect(bx + 84, 160, 34, 22);
 
+  // Puomi (boom), varsi (stick) ja kauha (bucket)
   const bp = mode === "boom_p1" ? p : 0.45;
-  const sp = (mode === "stick_both" || mode === "stick_p2") ? p : 0.30;
-  const rx = bx + 112, ry = 158;
-  const a1 = (-20 - bp * 34) * Math.PI / 180;
-  const ex = rx + Math.cos(a1) * 86, ey = ry + Math.sin(a1) * 86;
-  const a2 = a1 + 24 * Math.PI / 180;
-  const tx = ex + Math.cos(a2) * 100, ty = ey + Math.sin(a2) * 100;
-  const a3 = a2 + (42 + sp * 52) * Math.PI / 180;
-  const gx = tx + Math.cos(a3) * 82, gy = ty + Math.sin(a3) * 82;
+  const sp = (mode === "stick_both" || mode === "stick_p2") ? p : 0.35;
+  const cp = (mode === "stick_both" || mode === "stick_p2") ? p : 0.55;
 
+  const rootX = bx + 114, rootY = 166;
+  const a1 = (-26 - bp * 32) * Math.PI / 180;
+  const elbowX = rootX + Math.cos(a1) * 95, elbowY = rootY + Math.sin(a1) * 95;
+  const a2 = a1 + 26 * Math.PI / 180;
+  const tipX = elbowX + Math.cos(a2) * 102, tipY = elbowY + Math.sin(a2) * 102;
+  const a3 = a2 + (36 + sp * 48) * Math.PI / 180;
+  const pinX = tipX + Math.cos(a3) * 84, pinY = tipY + Math.sin(a3) * 84;
+
+  // Puomi- ja varsisylinterit
   ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 5;
-  ctx.beginPath(); ctx.moveTo(bx + 86, 182); ctx.lineTo(rx + Math.cos(a1) * 46, ry + Math.sin(a1) * 46); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(bx + 84, 188); ctx.lineTo(rootX + Math.cos(a1) * 52, rootY + Math.sin(a1) * 52); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(rootX + Math.cos(a1) * 56, rootY + Math.sin(a1) * 56); ctx.lineTo(elbowX + Math.cos(a2) * 44, elbowY + Math.sin(a2) * 44); ctx.stroke();
 
+  // Puomi
   ctx.lineCap = "round"; ctx.lineJoin = "round";
-  ctx.strokeStyle = mode === "boom_p1" ? "#fde047" : "#facc15"; ctx.lineWidth = 12;
-  ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(ex, ey); ctx.lineTo(tx, ty); ctx.stroke();
+  ctx.strokeStyle = mode === "boom_p1" ? "#fde047" : "#facc15"; ctx.lineWidth = 13;
+  ctx.beginPath(); ctx.moveTo(rootX, rootY); ctx.lineTo(elbowX, elbowY); ctx.lineTo(tipX, tipY); ctx.stroke();
 
-  ctx.strokeStyle = (mode === "stick_both" || mode === "stick_p2") ? "#38bdf8" : "#eab308"; ctx.lineWidth = 8.5;
-  ctx.beginPath(); ctx.moveTo(tx, ty); ctx.lineTo(gx, gy); ctx.stroke();
+  // Varsi
+  ctx.strokeStyle = (mode === "stick_both" || mode === "stick_p2") ? "#38bdf8" : "#eab308"; ctx.lineWidth = 9.5;
+  ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(pinX, pinY); ctx.stroke();
 
-  const ba = a3 + 0.85;
-  ctx.fillStyle = "#475569"; ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;
+  // Kauha + hampaat (selkeä kaareva profiili)
+  const ba = a3 + 0.35 + cp * 0.75;
+  const cosB = Math.cos(ba), sinB = Math.sin(ba);
+  const backX = pinX - cosB * 22 - sinB * 18, backY = pinY - sinB * 22 + cosB * 18;
+  const lipX = pinX + cosB * 34 + sinB * 24, lipY = pinY + sinB * 34 - cosB * 24;
+  const toothX = lipX + cosB * 18 + sinB * 8, toothY = lipY + sinB * 18 - cosB * 8;
+
+  ctx.fillStyle = "#475569"; ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2.2;
   ctx.beginPath();
-  ctx.moveTo(gx, gy);
-  ctx.lineTo(gx + Math.cos(ba) * 24, gy + Math.sin(ba) * 24);
-  ctx.lineTo(gx + Math.cos(ba + 1.2) * 22, gy + Math.sin(ba + 1.2) * 22);
-  ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.moveTo(pinX, pinY);
+  ctx.lineTo(backX, backY);
+  ctx.quadraticCurveTo(pinX + sinB * 36, pinY - cosB * 36, lipX, lipY);
+  ctx.lineTo(toothX, toothY);
+  ctx.lineTo(pinX + cosB * 12, pinY + sinB * 12);
+  ctx.closePath();
+  ctx.fill(); ctx.stroke();
+
+  // Kauhan sylinterivarsi
+  ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(tipX + Math.cos(a3) * 32, tipY + Math.sin(a3) * 32); ctx.lineTo(backX, backY); ctx.stroke();
+
+  // Nivelpultit
+  drawPin(ctx, rootX, rootY);
+  drawPin(ctx, elbowX, elbowY);
+  drawPin(ctx, tipX, tipY);
+  drawPin(ctx, pinX, pinY, 5);
   ctx.restore();
 }
 
