@@ -84,7 +84,10 @@
   table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.88rem; }
   th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
   th { background: #020617; color: var(--warn); }
-  input.tbl-in, select.tbl-in { width: 100%; background: #0f172a; color: var(--text); border: 1px solid var(--border); padding: 5px 7px; border-radius: 4px; }
+  input.tbl-in, select.tbl-in, textarea.tbl-in {
+    width: 100%; background: #0f172a; color: var(--text); border: 1px solid var(--border);
+    padding: 6px 8px; border-radius: 4px;
+  }
   .status-pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
   .pill-ok { background: rgba(34,197,94,0.2); color: #4ade80; }
   .pill-err { background: rgba(239,68,68,0.2); color: #f87171; }
@@ -99,6 +102,7 @@
     background: rgba(34, 197, 94, 0.12); text-align: center;
   }
   .diploma-box.visible { display: block; }
+  .chain-step { background: #0f172a; border: 1px solid #334155; border-left: 4px solid var(--accent); border-radius: 8px; padding: 12px 14px; margin-bottom: 10px; }
   .site-footer { text-align: center; padding: 16px 20px 24px; font-size: 0.78rem; color: var(--muted); border-top: 1px solid var(--border); margin-top: 24px; }
   .site-footer a { color: var(--accent); text-decoration: none; }
   @media print {
@@ -106,7 +110,7 @@
     header, nav.tabs, .no-print, #gateBanner { display: none !important; }
     .tab-content { display: none !important; }
     #l2_tab3 { display: block !important; }
-    .card, th, td, input.tbl-in { background: #fff !important; color: #000 !important; border-color: #000 !important; }
+    .card, th, td, input.tbl-in, textarea.tbl-in { background: #fff !important; color: #000 !important; border-color: #000 !important; }
   }
 </style>
 </head>
@@ -128,9 +132,11 @@
 </header>
 
 <nav class="tabs">
-  <button class="tab-btn active" data-tab="l2_tab1" onclick="openTab('l2_tab1', this)">1. Hydrauliikkakaavio (Taso 2)</button>
-  <button class="tab-btn" data-tab="l2_tab2" onclick="openTab('l2_tab2', this)">2. EPPR &amp; Kuormitussimulaattori</button>
-  <button class="tab-btn" data-tab="l2_tab3" onclick="openTab('l2_tab3', this)">3. Taso 2 -tarkastuspöytäkirja</button>
+  <button class="tab-btn active" data-tab="l2_tab1" onclick="openTab('l2_tab1', this)">1. Hydrauliikkakaavio</button>
+  <button class="tab-btn" data-tab="l2_tab2" onclick="openTab('l2_tab2', this)">2. EPPR &amp; Kuormitus</button>
+  <button class="tab-btn" data-tab="l2_tab3" onclick="openTab('l2_tab3', this)">3. Pöytäkirja</button>
+  <button class="tab-btn" data-tab="l2_tab4" onclick="openTab('l2_tab4', this)">4. Toimintaketju (Poka-Yoke)</button>
+  <button class="tab-btn" data-tab="l2_tab5" onclick="openTab('l2_tab5', this)">5. Muistiinpanot</button>
 </nav>
 
 <main>
@@ -580,6 +586,28 @@
       </div>
     </div>
   </section>
+
+  <!-- SIVU 4: TOIMINTAKETJU (POKA-YOKE) -->
+  <section id="l2_tab4" class="tab-content">
+    <div class="card">
+      <h2>Toimintaketju (Poka-Yoke) — EPPR- ja kuormitusvarmistus</h2>
+      <div class="chain-step"><strong>1. Esiohjaus (a3):</strong> Varmista 40,0 bar suodattimen ja Ruuvi 1:n jälkeen ennen EPPR-säätöä.</div>
+      <div class="chain-step"><strong>2. EPPR-ohjaus (Psv / a4):</strong> Erota sähköinen/ohjausvirta mekaanisesta vakiotehosta ennen Ruuvi 4a/4b -kosketusta.</div>
+      <div class="chain-step"><strong>3. Kuormitustasapaino (P1 vs. P2):</strong> Vertaa a1/a2-paineita ja puomi/varsi-aikoja rinnakkain.</div>
+      <div class="chain-step"><strong>4. Rajapintakirjaus:</strong> Kirjaa lämpötila, mittauspiste ja lopputulos pöytäkirjaan ennen luovutusta.</div>
+    </div>
+  </section>
+
+  <!-- SIVU 5: MUISTIINPANOT -->
+  <section id="l2_tab5" class="tab-content">
+    <div class="card">
+      <h2>Työpäiväkirja &amp; vianhakumuistio (Taso 2)</h2>
+      <textarea id="l2NotesArea" class="tbl-in" rows="8" placeholder="Kirjaa havainnot, poikkeamat, EPPR-arvot ja korjaustoimenpiteet..." oninput="saveNotes()"></textarea>
+      <div style="margin-top:10px; display:flex; gap:8px;">
+        <button class="btn btn-secondary" onclick="clearNotes()">Tyhjennä muistiinpanot</button>
+      </div>
+    </div>
+  </section>
 </main>
 
 <footer class="site-footer">
@@ -591,6 +619,7 @@
 <script>
 const STORAGE_KEY_L1 = 'tredo_piston_pump_level1_passed';
 const STORAGE_KEY_L2 = 'tredo_piston_pump_level2_passed';
+const STORAGE_KEY_NOTES = 'tredo_piston_pump_level2_notes';
 let currentLang = 'fi', activeCircuit = 'all', strokeProgress = 0;
 let swRunning = false, swStartTs = 0, swElapsedSec = 0, swRafId = null, autoMode = false;
 let timeBoomP1 = 4.60, timeStickBoth = 3.74;
@@ -791,56 +820,66 @@ function drawExcavator(progress) {
   const cvs = document.getElementById('excavatorCanvas');
   if (!cvs) return;
   const ctx = cvs.getContext('2d'), w = cvs.width, h = cvs.height;
+  ctx.save();
   ctx.clearRect(0, 0, w, h); ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, w, h);
+
   const mode = document.getElementById('testModeSelect')?.value || 'stick_both';
+  const p = Math.max(0, Math.min(1, Number(progress) || 0));
   const labels = { stick_both: 'Kaivuuvarsi (P1+P2)', boom_p1: 'Nostopuomi (P1)', stick_p2: 'Kaivuuvarsi (P2)', track_p1: 'Vasen tela (P1)', track_p2: 'Oikea tela (P2)' };
+
   ctx.fillStyle = '#cbd5e1'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'left';
-  ctx.fillText(`Liike: ${labels[mode] || mode} — ${Math.round(progress * 100)} %`, 16, 22);
-  ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 222, w, 23);
-  ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 222); ctx.lineTo(w, 222); ctx.stroke();
+  ctx.fillText(`Liike: ${labels[mode] || mode} — ${Math.round(p * 100)} %`, 16, 22);
+
+  ctx.fillStyle = '#1e293b'; ctx.fillRect(0, 218, w, h - 218);
+  ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, 218); ctx.lineTo(w, 218); ctx.stroke();
 
   const isTrack = mode.startsWith('track_');
-  const trackX = isTrack ? 78 + progress * 48 : 78;
-  ctx.fillStyle = '#334155'; ctx.strokeStyle = isTrack ? '#38bdf8' : '#94a3b8'; ctx.lineWidth = isTrack ? 2.5 : 1.5;
-  drawRoundRect(ctx, trackX, 192, 186, 30, 15); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#0f172a';
-  for (let rx = trackX + 20; rx <= trackX + 166; rx += 24) { ctx.beginPath(); ctx.arc(rx, 207, 7, 0, Math.PI * 2); ctx.fill(); }
+  const trackX = isTrack ? 58 + p * 34 : 58;
+  drawRoundRect(ctx, trackX, 190, 176, 28, 14);
+  ctx.fillStyle = '#334155'; ctx.fill();
+  ctx.lineWidth = isTrack ? 2.5 : 1.5; ctx.strokeStyle = isTrack ? '#38bdf8' : '#94a3b8'; ctx.stroke();
 
-  const bodyX = trackX + 6;
-  ctx.fillStyle = '#eab308'; ctx.strokeStyle = '#020617'; ctx.lineWidth = 2;
-  drawRoundRect(ctx, bodyX, 144, 134, 46, 6); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#38bdf8'; ctx.globalAlpha = 0.35;
-  drawRoundRect(ctx, bodyX + 86, 151, 36, 24, 4); ctx.fill();
-  ctx.globalAlpha = 1; ctx.strokeStyle = '#0f172a'; ctx.strokeRect(bodyX + 86, 151, 36, 24);
+  for (let rx = trackX + 20; rx <= trackX + 156; rx += 27) {
+    ctx.beginPath(); ctx.arc(rx, 204, 6.5, 0, Math.PI * 2); ctx.fillStyle = '#0f172a'; ctx.fill();
+  }
 
-  const boomProg = mode === 'boom_p1' ? progress : 0.45;
-  const stickProg = (mode === 'stick_both' || mode === 'stick_p2') ? progress : 0.30;
-  const rootX = bodyX + 124, rootY = 158;
-  const a1 = (-18 - boomProg * 36) * Math.PI / 180;
-  const elbowX = rootX + Math.cos(a1) * 92, elbowY = rootY + Math.sin(a1) * 92;
-  const a2 = a1 + 26 * Math.PI / 180;
-  const tipX = elbowX + Math.cos(a2) * 116, tipY = elbowY + Math.sin(a2) * 116;
-  const a3 = a2 + (38 + stickProg * 58) * Math.PI / 180;
-  const endX = tipX + Math.cos(a3) * 96, endY = tipY + Math.sin(a3) * 96;
+  const bodyX = trackX + 8;
+  drawRoundRect(ctx, bodyX, 144, 124, 44, 6);
+  ctx.fillStyle = '#eab308'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = '#020617'; ctx.stroke();
 
-  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 6; ctx.beginPath();
-  ctx.moveTo(bodyX + 95, 184); ctx.lineTo(rootX + Math.cos(a1) * 52, rootY + Math.sin(a1) * 52); ctx.stroke();
+  drawRoundRect(ctx, bodyX + 82, 150, 32, 22, 4);
+  ctx.fillStyle = 'rgba(56, 189, 248, 0.35)'; ctx.fill(); ctx.strokeStyle = '#0f172a'; ctx.stroke();
 
-  ctx.strokeStyle = mode === 'boom_p1' ? '#fde047' : '#facc15'; ctx.lineWidth = 13; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const boomP = mode === 'boom_p1' ? p : 0.45;
+  const stickP = (mode === 'stick_both' || mode === 'stick_p2') ? p : 0.30;
+  const rootX = bodyX + 114, rootY = 158;
+  const a1 = (-20 - boomP * 34) * Math.PI / 180;
+  const elbowX = rootX + Math.cos(a1) * 86, elbowY = rootY + Math.sin(a1) * 86;
+  const a2 = a1 + 24 * Math.PI / 180;
+  const tipX = elbowX + Math.cos(a2) * 102, tipY = elbowY + Math.sin(a2) * 102;
+  const a3 = a2 + (42 + stickP * 52) * Math.PI / 180;
+  const endX = tipX + Math.cos(a3) * 84, endY = tipY + Math.sin(a3) * 84;
+
+  ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 5; ctx.beginPath();
+  ctx.moveTo(bodyX + 86, 182); ctx.lineTo(rootX + Math.cos(a1) * 48, rootY + Math.sin(a1) * 48); ctx.stroke();
+
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = mode === 'boom_p1' ? '#fde047' : '#facc15'; ctx.lineWidth = 12;
   ctx.beginPath(); ctx.moveTo(rootX, rootY); ctx.lineTo(elbowX, elbowY); ctx.lineTo(tipX, tipY); ctx.stroke();
 
-  ctx.strokeStyle = (mode === 'stick_both' || mode === 'stick_p2') ? '#38bdf8' : '#eab308'; ctx.lineWidth = 9;
+  ctx.strokeStyle = (mode === 'stick_both' || mode === 'stick_p2') ? '#38bdf8' : '#eab308'; ctx.lineWidth = 8.5;
   ctx.beginPath(); ctx.moveTo(tipX, tipY); ctx.lineTo(endX, endY); ctx.stroke();
 
-  const bAngle = a3 + 0.85;
-  const bx1 = endX + Math.cos(bAngle) * 28, by1 = endY + Math.sin(bAngle) * 28;
-  const bx2 = bx1 + Math.cos(bAngle + 1.25) * 24, by2 = by1 + Math.sin(bAngle + 1.25) * 24;
-  ctx.fillStyle = '#475569'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(endX, endY); ctx.lineTo(bx1, by1); ctx.lineTo(bx2, by2); ctx.closePath(); ctx.fill(); ctx.stroke();
+  const bAng = a3 + 0.8;
+  const bx1 = endX + Math.cos(bAng) * 24, by1 = endY + Math.sin(bAng) * 24;
+  const bx2 = bx1 + Math.cos(bAng + 1.2) * 22, by2 = by1 + Math.sin(bAng + 1.2) * 22;
+  ctx.beginPath(); ctx.moveTo(endX, endY); ctx.lineTo(bx1, by1); ctx.lineTo(bx2, by2); ctx.closePath();
+  ctx.fillStyle = '#475569'; ctx.fill(); ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.stroke();
 
   [[rootX, rootY], [elbowX, elbowY], [tipX, tipY], [endX, endY]].forEach(([px, py]) => {
     ctx.fillStyle = '#0f172a'; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
   });
+  ctx.restore();
 }
 function fillL2Demo() {
   document.getElementById('l2_e1').value = '5.8'; document.getElementById('l2_e2').value = '0'; document.getElementById('l2_e3').value = '350';
@@ -865,6 +904,13 @@ function evalL2Table() {
     try { localStorage.setItem(STORAGE_KEY_L2, JSON.stringify({ passed: true, date: new Date().toISOString(), student: name })); } catch (_) {}
   } else box.classList.remove('visible');
 }
+function saveNotes() {
+  try { localStorage.setItem(STORAGE_KEY_NOTES, document.getElementById('l2NotesArea').value); } catch (_) {}
+}
+function clearNotes() {
+  document.getElementById('l2NotesArea').value = '';
+  saveNotes();
+}
 window.addEventListener('DOMContentLoaded', () => {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_L1) || 'null');
@@ -874,6 +920,8 @@ window.addEventListener('DOMContentLoaded', () => {
       document.getElementById('gateText').textContent = `Taso 1 suoritettu (${saved.student || 'Asentaja'}).`;
       document.getElementById('l1StatusBadge').textContent = 'Taso 1: Hyväksytty';
     } else document.getElementById('l1StatusBadge').textContent = 'Taso 1: Puuttuu';
+    const notes = localStorage.getItem(STORAGE_KEY_NOTES);
+    if (notes) document.getElementById('l2NotesArea').value = notes;
   } catch (_) {}
   setLang('fi');
 });
