@@ -8,121 +8,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kaksoispumpun P1 &amp; P2 — Taso 2 (Uusi versio)</title>
+<title>Kaksoispumpun P1 &amp; P2 — Taso 2 (EPPR &amp; Kuormitus)</title>
 <style>
   :root {
-    --bg: #0b1120;
-    --panel: #162033;
-    --panel-2: #1e293b;
-    --line: #334155;
-    --text: #f8fafc;
-    --muted: #94a3b8;
-    --p1: #38bdf8;
-    --p2: #fb923c;
-    --warn: #f59e0b;
-    --ok: #22c55e;
-    --danger: #ef4444;
-    --eppr: #c084fc;
+    --bg: #0b1120; --panel: #162033; --panel-2: #1e293b; --line: #334155;
+    --text: #f8fafc; --muted: #94a3b8; --p1: #38bdf8; --p2: #fb923c;
+    --warn: #f59e0b; --ok: #22c55e; --danger: #ef4444; --eppr: #c084fc;
   }
-  * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
-  body { margin: 0; background: var(--bg); color: var(--text); }
+  *, *::before, *::after { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.45; }
   header {
-    background: #050914;
-    border-bottom: 2px solid var(--warn);
-    padding: 14px 20px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
+    background: #050914; border-bottom: 2px solid var(--warn); padding: 14px 20px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
   }
   header h1 { margin: 0; font-size: 1.2rem; color: var(--warn); }
   header p { margin: 2px 0 0; font-size: 0.84rem; color: var(--muted); }
   .header-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
   .btn {
-    border: 1px solid var(--line);
-    background: var(--panel-2);
-    color: var(--text);
-    padding: 7px 12px;
-    border-radius: 6px;
-    font-weight: 700;
-    font-size: 0.84rem;
-    cursor: pointer;
-    text-decoration: none;
+    border: 1px solid var(--line); background: var(--panel-2); color: var(--text);
+    padding: 7px 12px; border-radius: 6px; font-weight: 700; font-size: 0.84rem; cursor: pointer; text-decoration: none;
   }
+  .btn.active { background: var(--warn); color: #050914; border-color: var(--warn); }
   .btn-ok { background: var(--ok); color: #051109; border-color: var(--ok); }
   .btn-warn { background: var(--warn); color: #171002; border-color: var(--warn); }
   .btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
   .btn-p1 { background: var(--p1); color: #04131c; border-color: var(--p1); }
 
   nav.tabs {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    padding: 10px 16px 0;
-    background: #050914;
-    border-bottom: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 16px 0;
+    background: #050914; border-bottom: 1px solid var(--line);
   }
-  nav.tabs button {
-    background: var(--panel);
-    color: var(--muted);
-    border: 1px solid var(--line);
-    border-bottom: none;
-    border-radius: 8px 8px 0 0;
-    padding: 9px 14px;
-    font-weight: 700;
-    cursor: pointer;
+  nav.tabs button.tab-btn {
+    background: var(--panel); color: var(--muted); border: 1px solid var(--line); border-bottom: none;
+    border-radius: 8px 8px 0 0; padding: 9px 14px; font-weight: 700; cursor: pointer;
   }
-  nav.tabs button.active {
-    background: var(--bg);
-    color: var(--warn);
-    border-color: var(--warn);
-  }
+  nav.tabs button.tab-btn.active { background: var(--bg); color: var(--warn); border-color: var(--warn); }
 
   main { max-width: 1340px; margin: 0 auto; padding: 18px; }
   .page { display: none; }
   .page.active { display: block; }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 16px;
-    margin-bottom: 16px;
-  }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
   .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   @media (max-width: 980px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
 
   .telemetry {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    background: #070d1a;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-    padding: 10px 14px;
-    margin-bottom: 12px;
-    font-size: 0.86rem;
+    display: flex; flex-wrap: wrap; gap: 14px; background: #070d1a; border: 1px solid var(--line);
+    border-radius: 8px; padding: 10px 14px; margin-bottom: 12px; font-size: 0.86rem;
   }
-  .callout {
-    border-left: 4px solid var(--warn);
-    background: rgba(245, 158, 11, 0.12);
-    padding: 10px 14px;
-    border-radius: 6px;
-    margin: 10px 0;
-    font-size: 0.9rem;
-  }
+  .callout { border-left: 4px solid var(--warn); background: rgba(245, 158, 11, 0.12); padding: 10px 14px; border-radius: 6px; margin: 10px 0; font-size: 0.9rem; }
   .callout.ok { border-left-color: var(--ok); background: rgba(34, 197, 94, 0.12); }
   .callout.err { border-left-color: var(--danger); background: rgba(239, 68, 68, 0.14); }
 
-  #isoSvg {
-    width: 100%;
-    height: auto;
-    display: block;
-    background: #070d1a;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
+  #isoSvg { width: 100%; height: auto; display: block; background: #070d1a; border: 1px solid var(--line); border-radius: 8px; }
   .hotspot { cursor: pointer; }
   .hotspot:hover { filter: drop-shadow(0 0 6px #fbbf24); }
 
@@ -142,27 +80,13 @@
   .kpi .v { font-weight: 800; color: var(--p1); font-size: 0.96rem; }
   .kpi .l { color: var(--muted); font-size: 0.72rem; }
 
-  canvas.view {
-    width: 100%;
-    display: block;
-    background: #070d1a;
-    border: 1px solid var(--line);
-    border-radius: 8px;
-  }
+  canvas.view { width: 100%; display: block; background: #070d1a; border: 1px solid var(--line); border-radius: 8px; }
   #pqCanvas { height: 210px; margin-bottom: 10px; }
   #excavatorCanvas { height: 245px; }
 
   .timer-bar {
-    margin-top: 10px;
-    background: #0d1629;
-    border: 1px solid var(--warn);
-    border-radius: 8px;
-    padding: 10px 12px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
+    margin-top: 10px; background: #0d1629; border: 1px solid var(--warn); border-radius: 8px;
+    padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
   }
   .timer-val { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.5rem; font-weight: 900; color: #4ade80; }
 
@@ -170,12 +94,7 @@
   th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
   th { background: #070d1a; color: var(--warn); }
   input.in, select.in, textarea.in {
-    width: 100%;
-    background: #070d1a;
-    color: var(--text);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 7px 9px;
+    width: 100%; background: #070d1a; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 7px 9px;
   }
   .pill { padding: 2px 8px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; }
   .pill.ok { background: rgba(34, 197, 94, 0.2); color: #4ade80; }
@@ -201,8 +120,8 @@
   </div>
   <div class="header-actions no-print">
     <span class="btn" id="l1Badge">Taso 1: Tarkistetaan</span>
-    <a class="btn" href="./index.html">← Taso 1</a>
-    <button class="btn" id="btnFi" onclick="setLang('fi')">FI</button>
+    <a class="btn" href="./index.html" id="btnBackL1">← Taso 1</a>
+    <button class="btn active" id="btnFi" onclick="setLang('fi')">FI</button>
     <button class="btn" id="btnEn" onclick="setLang('en')">EN</button>
   </div>
 </header>
@@ -216,7 +135,6 @@
 </nav>
 
 <main>
-  <!-- 1. KAAVIO -->
   <section id="l2_tab1" class="page active">
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; align-items:center;">
@@ -372,7 +290,6 @@
     </div>
   </section>
 
-  <!-- 2. EPPR & KUORMITUS -->
   <section id="l2_tab2" class="page">
     <div class="card">
       <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
@@ -434,7 +351,6 @@
     </div>
   </section>
 
-  <!-- 3. PÖYTÄKIRJA -->
   <section id="l2_tab3" class="page">
     <div class="card">
       <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
@@ -461,7 +377,6 @@
     </div>
   </section>
 
-  <!-- 4. TOIMINTAKETJU -->
   <section id="l2_tab4" class="page">
     <div class="card">
       <h2 style="margin-top:0; color:var(--p1);">Toimintaketju (Poka-Yoke)</h2>
@@ -471,7 +386,6 @@
     </div>
   </section>
 
-  <!-- 5. MUISTIINPANOT -->
   <section id="l2_tab5" class="page">
     <div class="card">
       <h2 style="margin-top:0; color:var(--p1);">Työpäiväkirja</h2>
@@ -485,18 +399,21 @@ const KEY_L1 = "tredo_piston_pump_level1_passed";
 const KEY_L2 = "tredo_piston_pump_level2_passed";
 const KEY_NOTES = "tredo_piston_pump_level2_notes";
 
+const $ = (id) => document.getElementById(id);
 let lang = "fi", circuit = "all", progress = 0;
 let running = false, auto = false, startTs = 0, elapsed = 0, rafId = 0;
 let tBoom = 4.60, tStick = 3.74;
 
 function setLang(l) {
   lang = l;
-  document.getElementById("ui_title").textContent = l === "fi"
-    ? "KAKSOISPUMPUN P1 & P2 — TASO 2"
-    : "DUAL-PUMP P1 & P2 — LEVEL 2";
-  document.getElementById("ui_sub").textContent = l === "fi"
+  document.documentElement.lang = l;
+  $("btnFi")?.classList.toggle("active", l === "fi");
+  $("btnEn")?.classList.toggle("active", l === "en");
+  $("ui_title").textContent = l === "fi" ? "KAKSOISPUMPUN P1 & P2 — TASO 2" : "DUAL-PUMP P1 & P2 — LEVEL 2";
+  $("ui_sub").textContent = l === "fi"
     ? "EPPR-kuormituskäyrät • Kuormitusvianhaku • ISO 1219-1 -kaavio"
     : "EPPR Load Curves • Load Diagnostics • ISO 1219-1 Schematic";
+  if ($("btnBackL1")) $("btnBackL1").textContent = l === "fi" ? "← Taso 1" : "← Level 1";
   sim();
 }
 
@@ -521,18 +438,18 @@ function showPart(part) {
     screw3: "Ruuvi 3: NFC-taitepaine (Pi1/Pi2).",
     screw4: "Ruuvi 4a/4b: Vakiotehon esijännitys."
   };
-  const box = document.getElementById("infoBox");
+  const box = $("infoBox");
   box.className = "callout ok";
   box.textContent = txt[part] || "";
 }
 
 function preset(mode) {
-  in_lev.value = 100; in_eppr.value = 220; in_pil.value = 40;
-  in_d1.value = 165; in_d2.value = 165;
-  in_p1.value = 100; in_p2.value = 100;
-  in_n1.value = 10; in_n2.value = 10;
-  if (mode === "imbalance") { in_d1.value = 295; in_d2.value = 185; }
-  if (mode === "eppr_high") { in_eppr.value = 580; }
+  $("in_lev").value = 100; $("in_eppr").value = 220; $("in_pil").value = 40;
+  $("in_d1").value = 165; $("in_d2").value = 165;
+  $("in_p1").value = 100; $("in_p2").value = 100;
+  $("in_n1").value = 10; $("in_n2").value = 10;
+  if (mode === "imbalance") { $("in_d1").value = 295; $("in_d2").value = 185; }
+  if (mode === "eppr_high") { $("in_eppr").value = 580; }
   resetTimer();
 }
 
@@ -547,93 +464,94 @@ function calcPump(load, lev, pow, eppr, pil, nfc) {
 }
 
 function toggleTimer() {
-  if (running) { running = false; auto = false; cancelAnimationFrame(rafId); btnRun.textContent = "Käynnistä"; return; }
+  if (running) { running = false; auto = false; cancelAnimationFrame(rafId); $("btnRun").textContent = "Käynnistä"; return; }
   if (progress >= 1) { progress = 0; elapsed = 0; }
-  running = true; auto = false; startTs = performance.now() - elapsed * 1000; btnRun.textContent = "Pysäytä"; loop();
+  running = true; auto = false; startTs = performance.now() - elapsed * 1000; $("btnRun").textContent = "Pysäytä"; loop();
 }
-function autoRun() { resetTimer(); running = true; auto = true; startTs = performance.now(); btnRun.textContent = "Pysäytä"; loop(); }
-function resetTimer() { running = false; auto = false; cancelAnimationFrame(rafId); elapsed = 0; progress = 0; timerOut.textContent = "0.00 s"; btnRun.textContent = "Käynnistä"; sim(); }
+function autoRun() { resetTimer(); running = true; auto = true; startTs = performance.now(); $("btnRun").textContent = "Pysäytä"; loop(); }
+function resetTimer() { running = false; auto = false; cancelAnimationFrame(rafId); elapsed = 0; progress = 0; $("timerOut").textContent = "0.00 s"; $("btnRun").textContent = "Käynnistä"; sim(); }
 function loop() {
   if (!running) return;
   elapsed = (performance.now() - startTs) / 1000;
-  const target = modeSel.value === "boom_p1" ? tBoom : tStick;
+  const target = $("modeSel").value === "boom_p1" ? tBoom : tStick;
   progress = Math.min(1, elapsed / Math.max(0.5, target));
-  timerOut.textContent = elapsed.toFixed(2) + " s";
+  $("timerOut").textContent = elapsed.toFixed(2) + " s";
   sim();
-  if (progress >= 1 && auto) { running = false; auto = false; btnRun.textContent = "Käynnistä"; return; }
+  if (progress >= 1 && auto) { running = false; auto = false; $("btnRun").textContent = "Käynnistä"; return; }
   rafId = requestAnimationFrame(loop);
 }
 
 function syncCanvas(cvs, w, h) {
   if (!cvs) return null;
-  const dpr = window.devicePixelRatio || 1;
-  if (cvs.width !== Math.round(w * dpr) || cvs.height !== Math.round(h * dpr)) {
-    cvs.width = Math.round(w * dpr);
-    cvs.height = Math.round(h * dpr);
-  }
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const tw = Math.round(w * dpr), th = Math.round(h * dpr);
+  if (cvs.width !== tw || cvs.height !== th) { cvs.width = tw; cvs.height = th; }
   const ctx = cvs.getContext("2d");
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return ctx;
 }
-function syncCanvases() {
-  syncCanvas(pqCanvas, 560, 210);
-  syncCanvas(excavatorCanvas, 560, 245);
+function syncCanvases() { syncCanvas($("pqCanvas"), 560, 210); syncCanvas($("excavatorCanvas"), 560, 245); }
+
+function roundRectPath(ctx, x, y, w, h, r) {
+  if (typeof ctx.roundRect === "function") { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); return; }
+  const rad = Math.min(r, w / 2, h / 2);
+  ctx.beginPath(); ctx.moveTo(x + rad, y);
+  ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad);
+  ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
 }
 
 function sim() {
-  const lev = +in_lev.value, eppr = +in_eppr.value, pil = +in_pil.value;
-  const d1 = +in_d1.value, p1 = +in_p1.value, n1 = +in_n1.value;
-  const d2 = +in_d2.value, p2 = +in_p2.value, n2 = +in_n2.value;
+  const lev = +$("in_lev").value, eppr = +$("in_eppr").value, pil = +$("in_pil").value;
+  const d1 = +$("in_d1").value, p1 = +$("in_p1").value, n1 = +$("in_n1").value;
+  const d2 = +$("in_d2").value, p2 = +$("in_p2").value, n2 = +$("in_n2").value;
 
-  l_lev.textContent = lev + " %"; l_eppr.textContent = eppr + " mA"; l_pil.textContent = pil + " bar";
-  l_d1.textContent = d1 + " bar"; l_p1.textContent = p1 + " %"; l_n1.textContent = n1.toFixed(1).replace(".", ",") + " bar";
-  l_d2.textContent = d2 + " bar"; l_p2.textContent = p2 + " %"; l_n2.textContent = n2.toFixed(1).replace(".", ",") + " bar";
+  $("l_lev").textContent = lev + " %"; $("l_eppr").textContent = eppr + " mA"; $("l_pil").textContent = pil + " bar";
+  $("l_d1").textContent = d1 + " bar"; $("l_p1").textContent = p1 + " %"; $("l_n1").textContent = n1.toFixed(1).replace(".", ",") + " bar";
+  $("l_d2").textContent = d2 + " bar"; $("l_p2").textContent = p2 + " %"; $("l_n2").textContent = n2.toFixed(1).replace(".", ",") + " bar";
 
-  const r1 = calcPump(d1, lev, p1, eppr, pil, n1);
-  const r2 = calcPump(d2, lev, p2, eppr, pil, n2);
+  const r1 = calcPump(d1, lev, p1, eppr, pil, n1), r2 = calcPump(d2, lev, p2, eppr, pil, n2);
   const diff = Math.abs(d1 - d2);
-  tBoom = (151 * 4.60) / r1.q;
-  tStick = (302 * 3.74) / (r1.q + r2.q);
+  tBoom = (151 * 4.60) / r1.q; tStick = (302 * 3.74) / (r1.q + r2.q);
 
-  k_a4.textContent = r1.a4.toFixed(1).replace(".", ",") + " bar";
-  k_q.textContent = `${Math.round(r1.q)}/${Math.round(r2.q)}`;
-  k_d.textContent = diff + " bar";
-  k_tb.textContent = tBoom.toFixed(2).replace(".", ",") + " s";
-  k_ts.textContent = tStick.toFixed(2).replace(".", ",") + " s";
+  $("k_a4").textContent = r1.a4.toFixed(1).replace(".", ",") + " bar";
+  $("k_q").textContent = `${Math.round(r1.q)}/${Math.round(r2.q)}`;
+  $("k_d").textContent = diff + " bar";
+  $("k_tb").textContent = tBoom.toFixed(2).replace(".", ",") + " s";
+  $("k_ts").textContent = tStick.toFixed(2).replace(".", ",") + " s";
 
-  t_a12.textContent = `${Math.round(r1.p)} / ${Math.round(r2.p)} bar`;
-  t_rv.textContent = Math.max(d1, d2) >= 350 ? "RAJOITUS!" : "350 bar";
-  t_a3.textContent = pil.toFixed(1).replace(".", ",") + " bar";
-  t_a4.textContent = r1.a4.toFixed(1).replace(".", ",") + " bar";
-  t_pi.textContent = `${r1.pi.toFixed(1).replace(".", ",")} / ${r2.pi.toFixed(1).replace(".", ",")} bar`;
+  $("t_a12").textContent = `${Math.round(r1.p)} / ${Math.round(r2.p)} bar`;
+  $("t_rv").textContent = Math.max(d1, d2) >= 350 ? "RAJOITUS!" : "350 bar";
+  $("t_a3").textContent = pil.toFixed(1).replace(".", ",") + " bar";
+  $("t_a4").textContent = r1.a4.toFixed(1).replace(".", ",") + " bar";
+  $("t_pi").textContent = `${r1.pi.toFixed(1).replace(".", ",")} / ${r2.pi.toFixed(1).replace(".", ",")} bar`;
 
-  s_a1.textContent = Math.round(r1.p) + " bar"; s_a2.textContent = Math.round(r2.p) + " bar";
-  s_a3.textContent = "a3: " + pil + " bar"; s_psv.textContent = "Psv: " + eppr + "mA";
-  s_a4.textContent = "a4: " + r1.a4.toFixed(1) + " bar";
-  s_pi1.textContent = "Pi1: " + r1.pi.toFixed(1) + "b"; s_pi2.textContent = "Pi2: " + r2.pi.toFixed(1) + "b";
-  s_q1.textContent = "P1: " + Math.round(r1.q) + " l/m"; s_q2.textContent = "P2: " + Math.round(r2.q) + " l/m";
+  $("s_a1").textContent = Math.round(r1.p) + " bar"; $("s_a2").textContent = Math.round(r2.p) + " bar";
+  $("s_a3").textContent = "a3: " + pil + " bar"; $("s_psv").textContent = "Psv: " + eppr + "mA";
+  $("s_a4").textContent = "a4: " + r1.a4.toFixed(1) + " bar";
+  $("s_pi1").textContent = "Pi1: " + r1.pi.toFixed(1) + "b"; $("s_pi2").textContent = "Pi2: " + r2.pi.toFixed(1) + "b";
+  $("s_q1").textContent = "P1: " + Math.round(r1.q) + " l/m"; $("s_q2").textContent = "P2: " + Math.round(r2.q) + " l/m";
 
-  if (eppr >= 480) { diagBox.className = "callout err"; diagBox.textContent = "EPPR-yliohjaus rajoittaa tehoa."; }
-  else if (diff > 15) { diagBox.className = "callout"; diagBox.textContent = `Kuormitusero ${diff} bar — tarkista Ruuvi 4a/4b.`; }
-  else { diagBox.className = "callout ok"; diagBox.textContent = "Tasapainossa."; }
+  const diag = $("diagBox");
+  if (eppr >= 480) { diag.className = "callout err"; diag.textContent = "EPPR-yliohjaus rajoittaa tehoa."; }
+  else if (diff > 15) { diag.className = "callout"; diag.textContent = `Kuormitusero ${diff} bar — tarkista Ruuvi 4a/4b.`; }
+  else { diag.className = "callout ok"; diag.textContent = "Tasapainossa."; }
 
   const f1 = (r1.q - 40) / 176, f2 = (r2.q - 40) / 176;
-  spoolFront.setAttribute("transform", `translate(${255 + (f1 - 0.5) * 14},332)`);
-  spoolRear.setAttribute("transform", `translate(${691 - (f2 - 0.5) * 14},332)`);
+  $("spoolFront")?.setAttribute("transform", `translate(${255 + (f1 - 0.5) * 14},332)`);
+  $("spoolRear")?.setAttribute("transform", `translate(${691 - (f2 - 0.5) * 14},332)`);
   const x1 = 335 + (f1 - 0.5) * 18, x2 = 681 - (f2 - 0.5) * 18;
-  pistonP1.setAttribute("x", x1.toFixed(1)); pistonP2.setAttribute("x", x2.toFixed(1));
-  swashP1.setAttribute("x1", (x1 + 22).toFixed(1)); swashP2.setAttribute("x1", (x2 + 22).toFixed(1));
+  $("pistonP1")?.setAttribute("x", x1.toFixed(1)); $("pistonP2")?.setAttribute("x", x2.toFixed(1));
+  $("swashP1")?.setAttribute("x1", (x1 + 22).toFixed(1)); $("swashP2")?.setAttribute("x1", (x2 + 22).toFixed(1));
 
   drawPQ(r1, r2, lev, p1, p2, eppr, pil, n1, n2);
   drawExcavator(progress);
 }
 
 function drawPQ(r1, r2, lev, p1, p2, eppr, pil, n1, n2) {
-  const ctx = syncCanvas(pqCanvas, 560, 210);
+  const ctx = syncCanvas($("pqCanvas"), 560, 210);
   if (!ctx) return;
   const w = 560, h = 210, l = 52, r = 18, t = 18, b = 30, pw = w - l - r, ph = h - t - b;
-  ctx.clearRect(0, 0, w, h);
-  ctx.strokeStyle = "#1e293b";
+  ctx.clearRect(0, 0, w, h); ctx.strokeStyle = "#1e293b";
   for (let p = 0; p <= 350; p += 50) {
     const x = l + (p / 350) * pw;
     ctx.beginPath(); ctx.moveTo(x, t); ctx.lineTo(x, t + ph); ctx.stroke();
@@ -655,34 +573,32 @@ function drawPQ(r1, r2, lev, p1, p2, eppr, pil, n1, n2) {
 }
 
 function drawExcavator(pr) {
-  const ctx = syncCanvas(excavatorCanvas, 560, 245);
+  const ctx = syncCanvas($("excavatorCanvas"), 560, 245);
   if (!ctx) return;
   const w = 560, h = 245, p = Math.max(0, Math.min(1, pr));
-  const mode = modeSel.value;
+  const mode = $("modeSel")?.value || "stick_both";
 
-  ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = "#070d1a"; ctx.fillRect(0, 0, w, h);
+  ctx.save();
+  ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#070d1a"; ctx.fillRect(0, 0, w, h);
   ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 12px sans-serif";
   ctx.fillText(`Kaivinkone — ${mode} (${Math.round(p * 100)} %)`, 14, 22);
 
   ctx.fillStyle = "#1e293b"; ctx.fillRect(0, 218, w, h - 218);
   const trackX = mode.startsWith("track_") ? 56 + p * 36 : 56;
 
-  // Telasto
-  ctx.fillStyle = "#334155"; ctx.strokeStyle = mode.startsWith("track_") ? "#38bdf8" : "#94a3b8"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(trackX, 190, 174, 28, 14); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, trackX, 190, 174, 28, 14);
+  ctx.fillStyle = "#334155"; ctx.fill();
+  ctx.strokeStyle = mode.startsWith("track_") ? "#38bdf8" : "#94a3b8"; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = "#070d1a";
   for (let rx = trackX + 20; rx <= trackX + 154; rx += 26) {
     ctx.beginPath(); ctx.arc(rx, 204, 6, 0, Math.PI * 2); ctx.fill();
   }
 
-  // Ylävaunu ja ohjaamo
   const bx = trackX + 8;
-  ctx.fillStyle = "#eab308"; ctx.strokeStyle = "#020617"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.roundRect(bx, 146, 122, 42, 6); ctx.fill(); ctx.stroke();
+  roundRectPath(ctx, bx, 146, 122, 42, 6);
+  ctx.fillStyle = "#eab308"; ctx.fill(); ctx.strokeStyle = "#020617"; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = "rgba(56,189,248,0.35)"; ctx.fillRect(bx + 80, 152, 32, 22); ctx.strokeRect(bx + 80, 152, 32, 22);
 
-  // Puomi, varsi ja kauha
   const bp = mode === "boom_p1" ? p : 0.45;
   const sp = mode === "stick_both" ? p : 0.30;
   const rx = bx + 112, ry = 158;
@@ -710,34 +626,37 @@ function drawExcavator(pr) {
   ctx.lineTo(gx + Math.cos(ba) * 24, gy + Math.sin(ba) * 24);
   ctx.lineTo(gx + Math.cos(ba + 1.2) * 22, gy + Math.sin(ba + 1.2) * 22);
   ctx.closePath(); ctx.fill(); ctx.stroke();
+  ctx.restore();
 }
 
-function demoSheet() { e1.value = "5.8"; e2.value = "0"; e3.value = "350"; evalSheet(); }
+function demoSheet() { $("e1").value = "5.8"; $("e2").value = "0"; $("e3").value = "350"; evalSheet(); }
 function evalSheet() {
-  const rules = [[e1, 4.5, 7.5, s1], [e2, 0, 15, s2], [e3, 340, 360, s3]];
+  const rules = [["e1", 4.5, 7.5, "s1"], ["e2", 0, 15, "s2"], ["e3", 340, 360, "s3"]];
   let okAll = true;
-  rules.forEach(([el, mn, mx, cell]) => {
+  rules.forEach(([id, mn, mx, sid]) => {
+    const el = $(id), cell = $(sid);
     if (el.value === "") { okAll = false; cell.innerHTML = '<span class="pill wait">Avoin</span>'; return; }
     const v = parseFloat(el.value), ok = v >= mn && v <= mx;
     if (!ok) okAll = false;
     cell.innerHTML = `<span class="pill ${ok ? "ok" : "err"}">${ok ? "OK" : "HYLÄTTY"}</span>`;
   });
-  certBox.style.display = okAll ? "block" : "none";
+  const cert = $("certBox");
+  cert.style.display = okAll ? "block" : "none";
   if (okAll) {
-    const who = m_name.value.trim() || "Asentaja";
-    certBox.textContent = `${who} — ${m_unit.value} (Taso 2 hyväksytty)`;
+    const who = $("m_name").value.trim() || "Asentaja";
+    cert.textContent = `${who} — ${$("m_unit").value} (Taso 2 hyväksytty)`;
     try { localStorage.setItem(KEY_L2, JSON.stringify({ passed: true, student: who })); } catch (_) {}
   }
 }
 
-function saveNotes() { try { localStorage.setItem(KEY_NOTES, notesBox.value); } catch (_) {} }
+function saveNotes() { try { localStorage.setItem(KEY_NOTES, $("notesBox").value); } catch (_) {} }
 
 window.addEventListener("DOMContentLoaded", () => {
   try {
     const l1 = JSON.parse(localStorage.getItem(KEY_L1) || "null");
-    l1Badge.textContent = l1 && l1.passed ? "Taso 1: OK" : "Taso 1: Puuttuu";
+    $("l1Badge").textContent = l1 && l1.passed ? "Taso 1: OK" : "Taso 1: Puuttuu";
     const savedNotes = localStorage.getItem(KEY_NOTES);
-    if (savedNotes) notesBox.value = savedNotes;
+    if (savedNotes) $("notesBox").value = savedNotes;
   } catch (_) {}
   syncCanvases();
   setLang("fi");
